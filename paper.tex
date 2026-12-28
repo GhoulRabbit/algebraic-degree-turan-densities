@@ -1,0 +1,2015 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Prescribed algebraic numbers as degree Turán densities},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\newcommand{\Zq}{\mathbb Z/q\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Prescribed algebraic numbers as\\
+degree Turán densities\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove Conjecture 6.1 of Tang and Zhou in the stronger form
+that for every \(k>\ell\ge2\), every real algebraic number in
+\([0,1)\) is the minimum \(\ell\)-degree Turán density of a
+finite family of \(k\)-graphs. The same family realizes the
+prescribed number for every uniformity test system supported
+on exactly \(\ell\) positions. When at least two vertices
+complete a root, we encode a simple algebraic root by bilinear
+equations and preserve several polynomial averages on a bounded
+support. For codegree we encode a transformed minimal polynomial
+by a chain of geometric means. Clique bounds in graph links
+implement the chain, and a continued fraction estimate keeps
+the forbidden family finite. To handle independent vertex-set
+tests we sample a sparse collection of roots with large ambient
+degree and prove a local coloring criterion for samples.
+
+\section{Degree spectra and prescribed values}
+
+A \(k\)-graph is a family of \(k\)-element edges on a vertex
+set. An \(\ell\)-set \(T\) is called a root and an
+\(s\)-set \(S\) with \(s=k-\ell\) is a completion if
+\(T\cup S\) is an edge. Write \(\delta_\ell(H)\) for the
+minimum number of completions over all roots in \(H\).
+Throughout, the normalized degree on \(n\) vertices uses
+denominator \(\binom{n-\ell}{s}\). A graph is \(\mathcal F\)-free
+if it contains no member of \(\mathcal F\) as a subgraph.
+The minimum \(\ell\)-degree Turán density is
+\[
+    \pi_\ell(\mathcal F)=
+    \lim_{n\to\infty}\max_{\substack{|V(H)|=n\\ H\ \mathcal F\text{-free}}}
+                       \frac{\delta_\ell(H)}{\binom{n-\ell}s}.
+\]
+The limit exists by Lo and Markström~\cite{LM}.
+When \(s=1\) this is the codegree density.
+
+Tang and Zhou~\cite[Conjecture 6.1, p.~15]{TZ} asked whether
+every rational number in \([0,1)\) can be attained by a finite
+family for every \(k>\ell\ge2\). They proved this for
+\(2\ell>k\), extending the codegree theorem of Gao, Pikhurko,
+Rong and Sun~\cite[Theorem 1.1]{GPRS}. They identified a
+specific obstruction at \(2\ell\le k\). A cyclic rule for a
+monochromatic root can conflict with the rule for a second
+monochromatic root in the same edge. We remove the conflict by
+requiring distinct marks on the completing vertices. The
+resulting loss has an exact rational correction.
+
+\begin{theorem}\label{thm:main}
+Let \(k>\ell\ge2\) and let \(\alpha\in[0,1)\) be real
+algebraic. There exists a finite nonempty family
+\(\mathcal F\) of \(k\)-graphs with
+\[
+                   \pi_\ell(\mathcal F)=\rho_\ell(\mathcal F)=\alpha ,
+\]
+where \(\rho_\ell\) is the independent vertex-set density.
+The same family has \(\pi_{\mathcal S}(\mathcal F)=\alpha\)
+for every test system \(\mathcal S\subseteq2^{[k]}\)
+with \(|\bigcup\mathcal S|=\ell\).
+\end{theorem}
+
+Here \([k]=\{1,\ldots,k\}\). In the uniformity framework of
+Reiher, Rödl and Schacht~\cite{RRS}, for each \(A\in\mathcal S\)
+one specifies an arbitrary relation on the coordinates in
+\(A\). Let \(Q\) consist of the ordered \(k\)-tuples of distinct
+vertices satisfying all these relations. The parameter
+\(\pi_{\mathcal S}\) is the supremum of \(d\) such that a
+sequence of \(\mathcal F\)-free \(k\)-graphs of orders tending
+to infinity has at least \(d|Q|-o(n^k)\) ordered edges in
+every such \(Q\), with uniform error. Separate restrictions on
+each of the first \(\ell\) vertices give \(\rho_\ell\), as
+in Li and Liu~\cite{LL}. After permuting positions,
+\[
+             \pi_\ell(\mathcal F)
+                \le\pi_{\mathcal S}(\mathcal F)
+                \le\rho_\ell(\mathcal F).
+\]
+The first inequality follows by summing the minimum degree over
+the allowed root tuples. For the second, assign each single
+coordinate restriction to a set of \(\mathcal S\) containing it.
+This proves the last assertion from the first.
+
+\subsection{Comparison with other realization results}
+
+Li and Liu~\cite[Theorem 1.3]{LL} proved the simultaneous
+assertion for every real number in \([0,1]\) when the family
+can be infinite, allowing the empty family at one.
+Lin and Zhou~\cite{LZ} for \(\ell>2\), and Gao, Pikhurko,
+Rong and Sun~\cite{GPRS3} for \((k,\ell)=(3,2)\), obtained
+families for which every finite subfamily has strictly larger
+minimum-degree density. Only countably many values can be
+realized by finite families. Our theorem gives a specified
+countable subset of this spectrum, including all the algebraic
+numbers in the interval.
+
+There is a separate question for a \emph{single} forbidden
+graph. Xiao and Yang~\cite[Theorem 1.1]{XY} showed that for
+every real number field \(K\) and every \(1\le\ell<k\) with
+\(k\ge3\), single-graph densities arbitrarily close to one
+generate \(K\). Their Theorem 4.3 gives exact finite-family
+codegree values for a class of perturbations of rational
+windows. Theorem~\ref{thm:main} prescribes the number itself
+anywhere in the interval. For example, it gives separate
+finite families realizing each of
+\((2-\sqrt2)/4\) and \((2+\sqrt2)/4\) for the same \(k,\ell\).
+Both numbers generate the same field.
+
+For a single graph, Ai, Ding, Liu and Yang~\cite{ADLY}
+developed transformations of degree spectra, and Xiao and
+Yang~\cite{XYD} proved denseness for all \(k>\ell\ge4\)
+and for sufficiently large \(k\) when \(\ell=2,3\).
+For rational codegree the single-graph assertion is addressed
+in~\cite{Nie}. The construction here uses finite families
+throughout. The question of Tang and Zhou~\cite[Section 6]{TZ}
+about one forbidden graph for the other degree parameters
+requires an additional argument.
+
+\subsection{Outline of the proof}
+
+There are two different ways in which a bounded description
+can lose the exact value. Replacing an algebraic number by
+a rational window incurs a fixed error. Taking a witness of
+order depending on the excess over the proposed density can
+lead to an infinite list of forbidden graphs. We address both
+issues in each of the following cases.
+
+When \(s\ge2\), the distribution of a pair of completing
+vertices supplies the products for two lists of variables. We show how to
+enforce the equations for the powers of an isolated root by
+the minimum of finitely many row expectations. A Ramsey
+argument in Section~\ref{sec:ramsey} preserves all these
+expectations on boundedly many vertices. Sections~\ref{sec:table}
+and~\ref{sec:windows} construct the table and force the labels
+needed for its rows. The rational case can be read separately
+using only Sections~\ref{sec:ramsey} and~\ref{sec:windows}
+and the beginning of Section~\ref{sec:realize}.
+
+When \(s=1\), we instead use a pair of vertices of a root.
+The cyclic windows of Section~\ref{sec:inverse} convert the
+target into a bound on the sum of their degree surpluses.
+A fractional linear substitution in Section~\ref{sec:program}
+places all other conjugates close to \(-1\). This gives a
+polynomial with a single negative coefficient, so the remaining
+powers can be controlled by a chain of geometric means.
+Section~\ref{sec:links} realizes these inequalities by missing
+pairs in graph links. Sections~\ref{sec:boxes} and~\ref{sec:boxcode} prove the
+simultaneous assertion by replacing the minimum degree
+hypothesis with lower bounds averaged on products of sets.
+
+\section{A bounded certificate for simultaneous inequalities}
+\label{sec:ramsey}
+
+Let \(s\ge2\). Write \(\Delta_D\) for the probability simplex
+on a finite nonempty set \(D\). A table \(c\) on a finite set of
+colors \(D\) consists of \(r\) functions
+\[
+                c_a\colon\binom Ds\longrightarrow[0,1],
+                \qquad 1\le a\le r.
+\]
+We extend a function to ordered \(s\)-tuples by symmetry and set
+it to zero on a tuple with any repetition. Put
+\[
+ P_a(x)=s!\sum_{E\in\binom Ds}c_a(E)\prod_{u\in E}x_u,\qquad
+                 L(c)=\max_{x\in\Delta_D}\min_{a\in[r]}P_a(x).
+\]
+Thus \(P_a(x)\) is the expected entry in row \(a\) on \(s\)
+independent draws from \(x\).
+
+Suppose that each of several tests on a common set \(U\) gives
+a weight \(w_a(S)\) on every \(s\)-subset of \(U\). Even if
+every bounded part of \(U\) can be colored so that all weights
+are bounded by the corresponding entries of \(c\), these colorings
+need not agree. The following lemma bypasses this consistency
+problem. For one test the usual Lagrangian argument merges two
+nonadjacent vertices. For several tests a transfer that helps one
+row may hurt another. We instead preserve all the rows exactly.
+
+\begin{lemma}\label{lem:ramsey}
+There is an integer \(C=C(s,|D|,r)\) with the following property.
+Let \(U\) be a finite nonempty set and let
+\(w_a\colon\binom Us\to[0,1]\) for \(1\le a\le r\). Suppose that
+for every \(U'\subseteq U\) of size at most \(C\) there is a
+map \(\chi:U'\to D\) satisfying
+\[
+            w_a(S)\le c_a(\chi|_S)
+      \qquad\left(S\in\binom{U'}s,\ 1\le a\le r\right),
+\]
+where \(c_a(\chi|_S)\) means evaluation on the colors of the
+vertices of \(S\). Then
+\[
+          \min_{1\le a\le r}\frac{s!}{|U|^s}
+                    \sum_{S\in\binom Us}w_a(S)\le L(c).
+\]
+\end{lemma}
+\begin{proof}
+Write \(d=|D|\) and take
+\[
+ C=\max\left\{d+1+(s-2)\binom{d+1}2,\ \mathcal R(d+1,r+2)\right\},
+\]
+where \(\mathcal R\) denotes the ordinary two-color graph Ramsey
+number. Join two vertices of \(U\) if some set containing both
+has positive weight in some row. A clique of size \(d+1\),
+together with one witnessing set for every pair, would require
+\(d+1\) distinct colors by the local hypothesis.
+
+For \(z\in\Delta_U\) put
+\[
+             Q_a(z)=s!\sum_{S\in\binom Us}w_a(S)\prod_{v\in S}z_v .
+\]
+Among all \(z\) having the same vector \((Q_a(z))_a\) as the
+uniform distribution, choose one of minimum support. An independent
+set of \(r+2\) vertices in this support would allow a nonzero
+perturbation of their masses preserving their sum and all \(r\)
+values. Indeed, with all other coordinates fixed each polynomial is
+affine in these \(r+2\) coordinates together. The resulting
+\(r+1\) homogeneous linear equations have a nonzero solution.
+Move along this direction until a coordinate first vanishes,
+contradicting minimality.
+
+By Ramsey's theorem the support has size less than
+\(\mathcal R(d+1,r+2)\). Color it by the hypothesis and push
+\(z\) forward to a distribution \(x\) on \(D\). On \(s\)
+independent draws from \(z\), count a repeated vertex as weight
+zero. Pointwise domination gives \(Q_a(z)\le P_a(x)\) in every
+row, which proves the assertion.
+\end{proof}
+
+\section{Tables attaining a prescribed algebraic value}
+\label{sec:table}
+
+For an integer \(R>s\) take the set of marks \(I=\{0,\ldots,R-1\}\).
+Write \(p^*\) for its uniform law and put
+\[
+ C(p)=s!\sum_{E\in\binom Is}\prod_{i\in E}p_i,\qquad
+             \lambda=C(p^*)=\frac{(R)_s}{R^s},
+\]
+where \((R)_s=R(R-1)\cdots(R-s+1)\).
+The probability \(C(p)\) of distinct marks has the unique maximum
+\(\lambda\). Indeed a maximizer has at least \(s\) positive
+entries. Averaging any unequal entries \(p_i,p_j\) would then
+strictly increase \(C\), by
+\(s!(p_i-p_j)^2/4\) times the elementary symmetric polynomial of
+degree \(s-2\) in the other entries.
+
+We will distinguish marks from colors. Each color has a mark.
+Several colors may have the same mark. Entries on tuples with
+repeated marks will be zero. This stronger vanishing property will
+ensure that tests on different subsets of a hyperedge agree.
+
+\begin{proposition}\label{prop:table}
+Fix \(s\ge2\), \(0<\alpha<1\) algebraic, and \(R>s\) with
+\(\lambda>\alpha\). There are a finite set \(D\) of colors with
+marks in \(I\) and a rational table \(c\) on \(D\) such that
+\begin{enumerate}
+\item mark \(0\) has just one color. Entries on tuples with
+repeated marks are zero, and all entries on distinct marks lie
+strictly between zero and one,
+\item \(L(c)=\alpha\), attained at a distribution with uniform
+mark law and with \(P_a=\alpha\) for every row.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Bilinear equations for an isolated root}
+
+The basic example is \(\alpha=\sqrt{1/2}\). With two real
+variables \(u,v\) close to \(\alpha\) the equations
+\(u-v=0\) and \(uv-1/2=0\) determine the desired point.
+For a sufficiently large integer \(M\), the least of
+\[
+         u\pm M(u-v),\qquad u\pm M(uv-1/2)
+\]
+is at most \(\alpha\), with equality at \(u=v=\alpha\).
+The linear error in \(u\) is absorbed by the larger of the two
+residuals. Higher algebraic degrees require more coordinates,
+but the degree of each equation stays at most two.
+
+\begin{lemma}\label{lem:bilin}
+For every real algebraic \(\alpha\) and \(\delta>0\) there
+are finitely many rational matrices \(B_a\) of a common size
+\(d\times d\) with entries in
+\((\alpha-\delta,\alpha+\delta)\) such that
+\[
+      \max_{u,v\in\Delta_{[d]}}\min_a u^{\mathsf T}B_av=\alpha .
+\]
+At some maximizing pair all the displayed bilinear forms equal
+\(\alpha\).
+\end{lemma}
+\begin{proof}
+For rational \(\alpha\) a single one-by-one matrix suffices.
+Otherwise put \(d=[\mathbb Q(\alpha):\mathbb Q]\) and write
+\[
+       f(T)=T^d-\sum_{j=0}^{d-1}b_jT^j
+\]
+for the monic minimal polynomial of \(\alpha\).
+Use two lists \(y,z\in\mathbb R^{d-1}\), and set \(y_0=1\).
+Take the following \(2(d-1)\) residuals \(G_i\):
+\[
+\begin{aligned}
+   y_j-z_j &\quad (1\le j\le d-1),\\
+   y_1z_j-y_{j+1} &\quad (1\le j\le d-2),\\
+   y_1z_{d-1}-\sum_{j=0}^{d-1} b_j y_j.&
+\end{aligned}
+\]
+They vanish at \(y=z=\xi=(\alpha,\ldots,\alpha^{d-1})\).
+Their derivative there has zero kernel. Indeed a kernel vector
+has \(dy=dz\), then \(dy_j=j\alpha^{j-1}dy_1\) by induction,
+and finally \(f'(\alpha)dy_1=0\). The root is simple.
+The inverse function theorem therefore gives a neighborhood of
+\((\xi,\xi)\) on which
+\[
+                   |y_1-\alpha|\le M\max_i|G_i(y,z)|
+\]
+for some positive integer \(M\). The functions
+\(y_1\pm M G_i(y,z)\) are affine in each list separately
+and their minimum is at most \(\alpha\).
+
+Take a sufficiently small simplex with \(d\) rational vertices
+around \(\xi\), using it for both lists. Such simplices exist by
+perturbing the vertices of a simplex with \(\xi\) in its interior.
+The functions at all pairs of vertices are rational and within
+\(\delta\) of \(\alpha\), by continuity. In barycentric coordinates
+\(u,v\) the function values are exactly \(u^{\mathsf T}B_av\),
+with these vertex evaluations as the entries. At the pair
+corresponding to \((\xi,\xi)\) all forms equal \(\alpha\).
+\end{proof}
+
+\subsection{Balancing the mark probabilities}
+
+\begin{proof}[Proof of Proposition~\ref{prop:table}]
+Marks \(1,2\) each have \(d\) colors, and all other marks have
+one each. For a distribution on colors let \(p\) be the mark law
+and let \(u,v\) be the conditional laws within marks \(1,2\),
+respectively. A conditional law at zero mass can be chosen
+arbitrarily. Let \(T(p)\) be the probability that \(s\) independent
+marks are distinct and include both \(1\) and \(2\).
+Put \(T_*=T(p^*)>0\). For distinct \(i,j\in I\) let
+\[
+ H_{ij}(p)=s!\sum_{E\in\binom Is}
+      \big(\mathbf 1_{i\in E}-\mathbf 1_{j\in E}\big)\prod_{t\in E}p_t,
+       \qquad H(p)=\max_{i\ne j}|H_{ij}(p)|.
+\]
+Fix a small rational \(\eta>0\) with
+\(4\eta<\min\{\alpha/\lambda,1-\alpha/\lambda\}\).
+Choose a positive rational \(b_0\) just below \(\alpha/\lambda\)
+and write \(\delta_0=\alpha-b_0\lambda\).
+We claim that for \(\delta_0\) sufficiently small,
+\begin{equation}\label{eq:bal}
+        b_0 C(p)+\delta_0 T(p)/T_*-\eta H(p)\le \alpha
+                   \qquad (p\in\Delta_I).
+\end{equation}
+Indeed,
+\[
+ H_{ij}(p)=s!(p_i-p_j)
+           \sum_{\substack{F\subseteq I\setminus\{i,j\}\\ |F|=s-1}}
+             \prod_{t\in F}p_t .
+\]
+Since \(R>s\), the last sum is bounded away from zero near \(p^*\).
+There \(H(p)\) dominates a positive constant times
+\(\|p-p^*\|_\infty\), while \(T(p)/T_*-1\) is bounded above by
+a fixed multiple of this norm. This proves \eqref{eq:bal} near
+\(p^*\) by \(C(p)\le\lambda\). Off that neighborhood use the
+strict gap below \(\lambda\) and \(T(p)\le1\).
+
+Take the matrices in Lemma~\ref{lem:bilin} with small tolerance
+\(\delta\). Index the rows of the required table by triples
+\((a,i,j)\) with \(i\ne j\). On colors of distinct marks \(E\)
+the entry is
+\[
+ b_0+\eta(\mathbf 1_{i\in E}-\mathbf 1_{j\in E})
+       +\begin{cases}
+        ((B_a)_{hl}-b_0\lambda)/T_* & \{1,2\}\subseteq E,\\
+        0 & \text{otherwise},
+        \end{cases}
+\]
+where \(h,l\) are the chosen colors within marks \(1,2\).
+These are rational entries in \((0,1)\) after taking
+\(\delta_0,\delta\) sufficiently small, since the absolute
+correction is at most \((\delta_0+\delta)/T_*\). The minimum
+of the row expectations equals
+\[
+ b_0 C(p)-\eta H(p)
+        +\frac{T(p)}{T_*}\big(\min_a u^{\mathsf T}B_av-b_0\lambda\big)
+        \le\alpha
+\]
+by \eqref{eq:bal}. At uniform marks and the common maximizing
+pair of Lemma~\ref{lem:bilin} all row expectations equal \(\alpha\).
+\end{proof}
+
+\section{Forcing the labels of a short interval system}
+\label{sec:windows}
+
+The upper bound will need every label in a sample of bounded
+order, even though the cyclic test alone will allow a degree
+slightly above the target. We use an upper approximation whose
+denominator is a record.
+
+\begin{lemma}\label{lem:cycle}
+Let \(1\le b<q\) be integers, \(I_0\) a nonempty subset of
+\(\Zq\), and \(\mu\) a probability measure supported on \(I_0\).
+There are integers \(h,p\) with \(1\le h\le |I_0|\) such that
+\[
+ \min_{i\in I_0}\mu(\{i-b,\ldots,i-1\})\le\frac{p}{h}\le\frac bq .
+\]
+\end{lemma}
+\begin{proof}
+Lift \(I_0\) and its masses periodically to the integers.
+From a point \(i\) of the lift move to the least lifted point
+\(j\ge i-b\). Then \(i-b\le j\le i\) and the mass of
+\([i-b,i)\) equals that of \([j,i)\). Modulo \(q\) this map
+has a cycle of length \(h\le |I_0|\). Starting on the cycle,
+the \(h\) steps move backwards a total distance \(pq\le hb\)
+for some integer \(p\ge0\). The successive half-open intervals
+partition \(p\) periods, so their masses sum to \(p\).
+\end{proof}
+
+Fix \(k>\ell\ge2\) with \(s=k-\ell\ge2\) and \(0<\alpha<1\).
+Choose \(R>s\) large enough that
+\begin{equation}\label{eq:R}
+      \lambda>\alpha,\qquad \binom k2/R<1-\alpha .
+\end{equation}
+As in Section~\ref{sec:table}, there are \(R\) marks.
+Put \(g=\alpha/\lambda\). For rational \(g\) take its reduced
+expression \(b/q\). For irrational \(g\) we will use arbitrarily
+large \(q\) such that
+\begin{equation}\label{eq:record}
+       g\le b/q<1,\qquad
+       p/h\le b/q,\quad 1\le h<q \quad\Longrightarrow\quad p/h<g
+\end{equation}
+for integers \(p,h\). For each large \(N\) take the smallest
+rational above \(g\) with denominator at most \(N\), in lowest
+terms. These rationals converge to \(g\) and have unbounded
+denominators. Each satisfies \eqref{eq:record}, as does the
+rational choice.
+
+Give every vertex a mark in \(I\) and a label in \(\Zq\).
+For every \(s\)-set \(E\) of marks let \(h(E)=\min E\).
+An \(\ell\)-set is a \emph{pure root} if all its vertices have
+one common mark and one common label. The pure rule requires
+the following of every edge containing such a root of label
+\(i\). The other \(s\) vertices must have distinct marks, say
+\(E\), and the label \(J\) at mark \(h(E)\) must satisfy
+\begin{equation}\label{eq:cyc}
+                  i\in\{J+1,\ldots,J+b\}\pmod q .
+\end{equation}
+In particular, whenever \(0\in E\), the label tested is the one
+at mark \(0\).
+
+\begin{lemma}\label{lem:all}
+There exist \(\gamma>0\) and \(m_0\) depending only on
+\(k,\ell,R,b,q,\alpha\) such that the following holds. In any
+assignment obeying the pure rule on a \(k\)-graph of order
+\(m\ge m_0\) with normalized minimum \(\ell\)-degree at least
+\(\alpha-\gamma\), every label occurs at least \(\ell\) times
+at some one mark.
+\end{lemma}
+\begin{proof}
+Otherwise pass to a sequence with orders tending to infinity
+and normalized minimum degrees at least \(\alpha-o(1)\),
+missing a fixed label on pure roots. Take a limit of the joint
+proportions of marks and labels, with mark marginal \(p\), and
+let \(I_0\) be the support of the label marginal. The missing
+label is outside \(I_0\), since it occurs at most \(R(\ell-1)\)
+times. For each \(i\in I_0\) there is a pure root of that label
+along the sequence for all sufficiently large orders. Draw \(s\)
+independent vertices from the limiting law. The probability of
+distinct marks and a successful test \eqref{eq:cyc} for label
+\(i\) is at least \(\alpha\). Indeed, sampling with replacement
+and allowing the root vertices changes a completion probability
+by \(o(1)\).
+
+Consequently \(C(p)>0\). The conditional law \(\mu\) of the
+selected label given distinct marks is supported on \(I_0\).
+For all \(i\in I_0\) we have
+\[
+         \mu(\{i-b,\ldots,i-1\})\ge\alpha/C(p)\ge g .
+\]
+Lemma~\ref{lem:cycle} contradicts \eqref{eq:record} because
+\(|I_0|<q\).
+\end{proof}
+
+\begin{lemma}\label{lem:sample}
+For fixed \(k,\ell\), every \(\gamma>0\) and every sufficiently
+large \(m\), a \(k\)-graph on \(n\ge m\) vertices of normalized
+minimum \(\ell\)-degree at least \(\alpha\) has an induced
+\(m\)-vertex subgraph of normalized minimum \(\ell\)-degree at
+least \(\alpha-\gamma\).
+\end{lemma}
+\begin{proof}
+This is the sampling argument of Tang and Zhou~\cite[Lemma 2.3]{TZ}.
+Choose an ordered sample without replacement. Conditional on
+any \(\ell\) specified positions, the normalized degree of their
+root in the sample has expectation at least \(\alpha\).
+Exchanging one of the other \(m-\ell\) vertices changes that
+degree by at most \(s/(m-\ell)\). The exposure martingale has
+the same increment bound by coupling two choices via a
+transposition. By Azuma's inequality and a union bound the
+failure probability is at most
+\[
+      \binom m\ell\exp\big(-\gamma^2(m-\ell)/(2s^2)\big)<1
+\]
+for sufficiently large \(m\).
+\end{proof}
+
+\section{Realization by a finite family}\label{sec:realize}
+
+We prove the assertion for \(s\ge2\). Zero is realized by
+forbidding a single edge, so assume \(0<\alpha<1\).
+Keep \(R,\lambda,g\) from Section~\ref{sec:windows}.
+
+\subsection{The rational case}
+
+Take \(b/q=g\) in lowest terms and impose just the pure rule.
+For example, let \(k=4,\ \ell=2\), and \(\alpha=1/2\).
+The edge in which two different pairs are both pure is the
+first obstruction to the original cyclic rule. With \(R=15\)
+marks the other pair must have distinct marks and therefore
+cannot be pure. This requirement leaves a fraction \(14/15\)
+of all completions in the limit. The window must cover
+\(15/28\) of the labels to give the desired degree \(1/2\).
+For the lower bound assign all \(Rq\) pairs of marks and labels
+in equal proportions up to rounding and take every allowed edge.
+For a pure root, distinct marks on the remaining vertices preclude
+a second pure root of a different mark-label pair, since
+\(\ell\ge2\). Deleting any root of the same pair leaves the same
+multiset of pairs. Thus its own test suffices. Conditional on
+distinct marks the selected label is asymptotically uniform,
+so the normalized degree tends to \(\lambda b/q=\alpha\).
+For a root that is not pure, a new pure root requires two
+vertices of equal mark, at least one of them new. Its normalized
+degree is at least \(1-\binom k2/R-o(1)>\alpha\).
+All these estimates follow by drawing the completion independently,
+with \(O(1/n)\) error for rounding and replacement.
+
+For the upper bound use Lemmas~\ref{lem:all} and~\ref{lem:sample}
+to fix a sample size \(m\). Use the one-row table on the marks
+with all entries \(b/q\) on distinct marks. It has \(L(c)=\alpha\).
+Take \(C\) from Lemma~\ref{lem:ramsey}. Forbid all \(k\)-graphs on
+at most \(m+(Rq)^m C\) vertices admitting no assignment satisfying
+the pure rule. Every subgraph of the lower construction has such
+an assignment.
+
+Suppose that a sufficiently large host has normalized minimum
+degree at least \(\alpha+\varepsilon\), for fixed \(\varepsilon>0\).
+Fix an \(m\)-vertex sample from Lemma~\ref{lem:sample}. For any valid
+assignment to it, take one pure root \(T_i\) of each label \(i\)
+by Lemma~\ref{lem:all}. On the remaining vertex set \(U\) define
+\[
+    w(S)=\frac1q\#\{i:T_i\cup S\text{ is an edge}\}
+                           \qquad (S\in\textstyle\binom Us).
+\]
+Each root loses at most \(m\binom{n-1}{s-1}\) completions
+meeting the sample. Hence
+\[
+      \frac{s!}{|U|^s}\sum_S w(S)
+             \ \ge\ \alpha+\varepsilon-O(m/n)>\alpha .
+\]
+An extension of the assignment to any part of \(U\) would have
+to dominate \(w\) there by the table. Indeed a positive completion
+has distinct marks and only \(b\) labels pass its test.
+Lemma~\ref{lem:ramsey} supplies at most \(C\) vertices on which
+the assignment fails to extend. Adjoin one such set for every
+valid assignment of the sample. The induced subgraph on the union
+with the sample is forbidden, proving the upper bound.
+
+\subsection{The additional tests for irrational values}
+
+Let \(\alpha\) be irrational algebraic and take the table of
+Proposition~\ref{prop:table}. Write \(r\) for its number of rows.
+Take a common denominator \(M\) of all entries, so
+\(1\le M c_a(E)\le M-1\) on tuples of distinct marks.
+In addition to its label each vertex now has a color in \(D\),
+which determines its mark. The pure rule still refers to marks
+and labels, regardless of the finer colors.
+
+We need \(M\) roots for each row. Select \(q\) as in
+\eqref{eq:record}, sufficiently large that \(2rM<qs/R\).
+Take \(rM\) disjoint pairs of labels
+\[
+               (z_{at},z'_{at}),\qquad
+                  a\in[r],\quad t\in[M],
+\]
+all at cyclic displacement \(\lfloor q/2\rfloor\), for example
+by using the first \(rM\) residues as the first entries.
+The \(2rM\) labels in these pairs are called reserved and are
+permitted only at mark \(0\). All remaining labels are free
+at every mark. Since \(g\ne1/2\) and \(b/q\) tends to \(g\),
+we may take \(q\) so large that in \eqref{eq:cyc} the two
+directions between the members of a pair both fail if \(g<1/2\)
+and both pass if \(g>1/2\). Write \(\sigma=0\) or \(1\)
+respectively for this common outcome.
+
+A \emph{mixed root of index \((a,t)\)} consists of \(\ell-1\)
+vertices of label \(z_{at}\) and one of label \(z'_{at}\).
+All have mark \(0\). For an \(s\)-set \(S\) of distinct marks
+and each row \(a\), specify a subset \(A_a(S)\subseteq[M]\)
+of size
+\begin{equation}\label{eq:size}
+                         M c_a(\chi|_S),
+\end{equation}
+where \(\chi\) is the vertex coloring. If the vertex at mark
+\(0\) is present in \(S\) and its label belongs to pair
+\((a,t)\), require
+\begin{equation}\label{eq:forced}
+                     \mathbf 1_{t\in A_a(S)}=\sigma .
+\end{equation}
+There is at most one such requirement on a given set and row.
+Both outcomes are feasible by the strict entry bounds.
+
+For every mixed root of index \((a,t)\) in an edge we require
+that the remaining \(s\)-set \(S\) have distinct marks and
+that \(t\in A_a(S)\). A valid assignment consists of the
+colors, labels and indicated sets satisfying all the rules on
+every edge. Validity passes to subgraphs by restriction.
+
+\begin{lemma}\label{lem:compat}
+For a fixed assignment of colors, labels and subsets satisfying
+\eqref{eq:size}--\eqref{eq:forced}, take all edges passing every
+applicable rule. For a specified pure or mixed root, a completion
+is an edge exactly when it passes the test at this root.
+\end{lemma}
+\begin{proof}
+Consider first a pure root and a completion of distinct marks.
+As in the rational case all pure tests agree. A mixed root can
+occur only if the pure root has mark \(0\) and its label is an
+endpoint of the mixed pair. The sole extra vertex of mark \(0\)
+must then have the opposite label. The pure test uses that
+vertex, hence gives \(\sigma\). Deleting the mixed root leaves
+one vertex of the pair at mark \(0\), so \eqref{eq:forced}
+gives the same answer.
+
+Now fix a mixed root and a completion of distinct marks. Every
+competing root has the same mark and therefore also leaves distinct
+marks on its complement. A second
+mixed index is impossible, since the label pairs are disjoint and
+there are at most \(\ell+1<2\ell\) vertices of mark \(0\).
+Two different choices of root of the same index require an extra
+vertex at an endpoint of the pair. Both tests then give
+\(\sigma\) by \eqref{eq:forced}, even though the remaining sets
+of vertices differ. A pure root can only have mark \(0\) and
+must use the extra vertex. Its test agrees by the first case.
+\end{proof}
+
+\subsection{Attainment in the limit}
+
+Use the maximizing color law of Proposition~\ref{prop:table}.
+Independently at each vertex, choose its color with this law,
+then choose its label as follows. At mark \(0\) give each
+reserved label probability \(R/(qs)\) and spread the remaining
+mass uniformly over the free labels. At all other marks use a
+uniform free label. Conditional on distinct marks in \(s\)
+draws, mark \(0\) occurs with probability \(s/R\) and is selected
+whenever it occurs. Thus the selected label is uniform on
+\(\Zq\): each reserved label has probability \(1/q\), and the
+free labels are symmetric.
+
+For each \(S,a\) with distinct marks choose \(A_a(S)\) uniformly
+among the admissible subsets, independently conditional on the
+vertex data. Take all allowed edges. By Lemma~\ref{lem:compat}
+a pure root has completion probability \(\lambda b/q\ge\alpha\).
+For a mixed root of index \((a,t)\), condition on the colors
+of the completion with distinct marks, leaving its labels random.
+The distribution of \(A_a(S)\) is invariant under permutations
+of \([M]\). Indeed, each of the \(M\) pairs in that row is
+equally likely to impose the one forced outcome, and in the
+absence of a constraint the choice is uniform. By \eqref{eq:size}
+the conditional inclusion probability of \(t\) is \(c_a(\chi|_S)\).
+Accounting also for repeated marks gives completion probability
+\(P_a=\alpha\). At any other root a failure requires two vertices
+of the same mark, at least one new, and has probability at most
+\(\binom k2/R<1-\alpha\).
+
+For clarity, these estimates hold simultaneously up to \(o(1)\)
+in some deterministic realization. For a fixed root condition on
+its vertex data. For pure and mixed roots count completions passing
+the specified test. For all other roots count only completions
+with no mark repetition involving a new vertex. Each count after
+normalization is a function of the remaining independent vertex
+data and independent random seeds for the subsets, using one seed
+per completion for a mixed root. Changing one vertex datum affects
+at most a fraction \(s/(n-\ell)\), and changing one seed affects
+at most \(1/\binom{n-\ell}s\). The sum of squared bounds is
+\(O(1/n)\). Bounded differences with error \(n^{-1/4}\), followed
+by a union bound over all roots, proves the claim.
+
+\subsection{The finite family for the upper bound}
+
+Keep the same \(m\) as furnished by
+Lemmas~\ref{lem:all} and~\ref{lem:sample} for the present
+parameters. Take \(C\) from Lemma~\ref{lem:ramsey} for \(c\).
+Forbid all \(k\)-graphs of order at most
+\[
+                      m+(q|D|)^m C
+\]
+with no valid assignment. It is enough to count assignments of
+vertex data on the sample, since we will rule out all choices of
+the subsets for each such assignment at once.
+
+As before, fix a sufficiently large host of normalized minimum
+degree at least \(\alpha+\varepsilon\) and an \(m\)-vertex sample
+of normalized minimum degree at least \(\alpha-\gamma\).
+For any choice of vertex data on the sample admitting a valid
+assignment, Lemma~\ref{lem:all} supplies at least \(\ell\)
+vertices of every reserved label, necessarily at mark \(0\).
+Choose a mixed root \(T_{at}\) for every index. For \(s\)-sets
+in the complement \(U\) of the sample put
+\[
+        w_a(S)=\frac1M
+         \#\{t:T_{at}\cup S\text{ is an edge}\}.
+\]
+As in the rational case,
+\[
+            \frac{s!}{|U|^s}\sum_S w_a(S)
+                   \ge\alpha+\varepsilon-O(m/n)>\alpha
+                           \qquad(a\in[r]).
+\]
+Every valid extension to any additional vertices would supply
+a coloring there with \(w_a(S)\le c_a(\chi|_S)\) for all rows.
+Indeed a completion of repeated marks fails every mixed test,
+and a completion with distinct marks has the capacity
+\eqref{eq:size}. Since \(L(c)=\alpha\), Lemma~\ref{lem:ramsey}
+gives a set of at most \(C\) vertices on which no extension is
+possible. Taking one witness for each choice of sample vertex
+data as before gives the required forbidden subgraph. In both
+cases the order bound is independent of \(\varepsilon\).
+This finishes the proof for \(s\ge2\).
+
+\section{Windows for codegree}\label{sec:inverse}
+
+We now consider \(k=\ell+1\), including \(k=3\).
+A completion is a single vertex. Tables evaluated on completions
+are therefore linear, and the construction of
+Section~\ref{sec:table} would give only rational values. We will
+obtain the nonlinearity from the pairs \emph{inside} the roots.
+In this part we use the cyclic windows, the bounded color
+certificate and the graph link method of Xiao and
+Yang~\cite[Sections 2 and 4]{XY}. We first give the window
+estimates needed at an arbitrary prescribed irrational number.
+In particular, the gap to our upper approximation need not be
+\(o(q^{-2})\).
+
+\subsection{An upper convergent}
+
+Let \(0<\alpha<1\) be irrational algebraic of degree \(d\).
+Let \(b/q\) run through the upper convergents of the regular
+continued fraction of \(\alpha\), and let \(a/h\) be the
+immediately preceding convergent. We have
+\begin{equation}\label{eq:conv}
+      bh-aq=1,\qquad
+      0<t_*:=b-q\alpha<\frac1{q+h},\qquad
+      m_*:=\frac{1-ht_*}{q}>t_* .
+\end{equation}
+Indeed \(\alpha=(b u+a)/(q u+h)\) for the next complete quotient
+\(u>1\). In particular \(t_*=1/(qu+h)\) and \(m_*=u/(qu+h)\).
+Moreover any fraction in \((a/h,b/q)\) has denominator
+at least \(q+h\) by the determinant identity. Thus the record
+property \eqref{eq:record} holds with \(g=\alpha\).
+We always take \(q\) large enough that \(2\le b\le q-2\).
+
+On \(\Zq\) let \(W_i=\{i+1,\ldots,i+b\}\), and write \(C\)
+for the matrix with rows \(\mathbf 1_{W_i}\).
+Set \(c=q-h\), so \(cb\equiv-1\pmod q\), and put
+\(\kappa=(c+1/b)/q\). The inverse has entries
+\begin{equation}\label{eq:inverse}
+     (C^{-1})_{ji}
+       =\kappa-\mathbf 1_{\{i=j+lb\ \mathrm{mod}\ q,\ 0\le l<c\}},
+\end{equation}
+where the indicator means that such an integer \(l\) exists.
+Indeed the proposed inverse has row sum \(1/b\). The difference
+of rows \(j\) and \(j+b\) is the difference of the coordinate
+rows at \(j-1\) and \(j\). This agrees with
+\((Cx)_{j-1}-(Cx)_j=x_j-x_{j+b}\). Since \(b\) is coprime to
+\(q\), these differences and the total sum determine \(x\).
+
+Suppose a probability vector \(x\) satisfies
+\(Cx=\delta\mathbf 1+f\), \(f\ge0\). Write
+\[
+       t=\sum_i f_i=b-q\delta,\qquad m(t)=(1-ht)/q .
+\]
+Then
+\begin{equation}\label{eq:mass}
+  x_j=m(t)+\sum_{\substack{i\,:\, (C^{-1})_{ji}=\kappa}} f_i ,
+   \qquad x_{i+1}\ge m(t)+f_i.
+\end{equation}
+For the second assertion use \(cb\equiv-1\pmod q\).
+Fix the label \(B=0\) and call an index \(i\) low if
+\((C^{-1})_{B i}=\kappa-1\). For \(0\le t\le t_*\) we have
+\begin{equation}\label{eq:budget}
+     \frac{\sum_i f_i}{x_B}\le\frac{t}{m(t)}
+                          \le \frac{t_*}{m_*}=:\beta<1 .
+\end{equation}
+Here \(\beta=1/u=(b-q\alpha)/(h\alpha-a)\).
+The second inequality is strict if \(\delta>\alpha\). Conversely,
+given \(z\ge0\) supported on low indices and of sum \(\beta\),
+take \(f=m_* z\) and \(x=C^{-1}(\alpha\mathbf 1+f)\). Then
+\(x\) has sum one, every entry is at least \(m_*\), \(x_B=m_*\),
+and \(f_i=x_B z_i\). This inverse relation will prescribe the
+class sizes in our construction.
+
+\begin{lemma}\label{lem:low}
+Fix \(0<\theta<\min(\alpha,1-\alpha)/4\). For every fixed
+constant \(A>0\), when \(q\) is large the interval
+\((-\theta q,-\theta q/2)\) contains at least
+\((\log q)^A\) low indices spaced at least \((\log q)^A\)
+apart, using integer representatives modulo \(q\).
+\end{lemma}
+\begin{proof}
+For every rational \(p/r\ne\alpha\) close to \(\alpha\),
+\(|\alpha-p/r|\gg_\alpha r^{-d}\). This follows by evaluating
+an integral minimal polynomial and bounding its derivative near
+\(\alpha\). Since \((bc+1)/q\) is an integer, we have
+\[
+ c^{-d}\ll_\alpha
+ \left|\alpha-\frac{(bc+1)/q}{c}\right|
+                         \le \frac1{q^2}+\frac1{qc}.
+\]
+Thus \(c\gg_\alpha q^{1/(d-1)}\). A positive proportion of
+the points \(lb/q\bmod 1\), \(0\le l<c\), belong to
+\((-\theta,-\theta/2)\bmod 1\). Indeed, a fixed finite initial
+segment of the irrational rotation by \(\alpha\) is
+\(\theta/8\)-dense on the circle. For all large \(q\) the
+corresponding segment for \(b/q\) is \(\theta/6\)-dense,
+as is each translate of that segment. Split the \(c\) points
+into such blocks. The indices in question are distinct by
+coprimality, so greedy spacing proves the lemma.
+\end{proof}
+
+\subsection{Bounded witnesses for the coloring rules}
+
+The pure rule in this section is the following. An \(\ell\)-set
+of label \(i\) may only be extended by a vertex with label in
+\(W_i\). We allow any additional fixed finite list of prohibitions
+on labeled subgraphs. Such a prohibition specifies some vertices,
+their labels and edges that must all be present for a violation.
+In particular the rules are preserved by taking subgraphs.
+
+\begin{lemma}\label{lem:pin}
+For fixed \(q,b,\ell,\alpha\) as above and any such finite list,
+there is an integer \(N\) with the following property. In any
+sufficiently large \(k\)-graph on \(n\) vertices with
+\(\delta_\ell\ge\alpha n\), if every subgraph of order at most
+\(N\) has an admissible labeling, so does the whole graph.
+\end{lemma}
+\begin{proof}
+We give the details of the bounded certificate argument
+of Xiao and Yang~\cite[Lemmas 2.4 and 4.2]{XY} for the margin
+in \eqref{eq:conv}. Use Lemma~\ref{lem:sample} with \(s=1\)
+to take a fixed large sample on which every admissible labeling
+has a pure root of every label. This follows just as in
+Lemma~\ref{lem:all}: in a limiting law missing a label, the
+masses of the successor windows of all present labels would
+be at least \(\alpha\), contradicting Lemma~\ref{lem:cycle}
+after reversing the cyclic order. Here there are no marks.
+
+Fix an admissible labeling of the sample, called the anchor,
+and choose a pure root \(T_i\) of every label \(i\) there.
+For every outside vertex \(v\), put
+\(A(v)=\{i:T_i\cup\{v\}\text{ is an edge}\}\).
+Any possible label \(j\) of \(v\) must have
+\(A(v)\subseteq\{i:j\in W_i\}\). If no label is possible
+we have a bounded witness. Otherwise \(|A(v)|\le b\),
+and equality fixes its label uniquely. Call those vertices and
+the anchor pinned. There are at most \(t_* n+O(1)\) unpinned
+vertices, by summing the \(q\) degrees.
+
+Temporarily give each remaining vertex any possible label, and
+let \(x\) be the resulting proportions. Then
+\(Cx\ge\alpha\mathbf 1\) by the degrees of \(T_i\): neighbors in
+the anchor already obey its labeling, and the others obey the
+chosen incidence lists. Apply \eqref{eq:mass} with \(\delta=\alpha\).
+For any \(i\ne j\),
+\begin{equation}\label{eq:sep}
+         x(W_i\cap W_j)\le\alpha-m_*.
+\end{equation}
+If \(i+1\notin W_j\), remove \(x_{i+1}\ge m(t)+f_i\)
+from \(x(W_i)=\delta+f_i\). The case \(j+1\notin W_i\)
+is symmetric. Otherwise the cyclic distance from \(i\) to \(j\)
+in either direction is at least \(q-b+1\), so
+\(|W_i\setminus W_j|=q-b\ge2\). Subtract at least \(2m(t)\)
+and use \(f_i\le t_*<m_*\). This proves
+\eqref{eq:sep}.
+
+For each \(\ell\)-set of unpinned vertices, impose the auxiliary
+restriction that if it is monochromatic, its label \(i\) must
+allow all its pinned neighbors in \(W_i\). At most one such
+label is possible. Two choices would bound its degree by
+\((\alpha-m_*+t_*)n+O(1)<\alpha n\), by \eqref{eq:sep}.
+These restrictions have bounded witnesses, using at most one
+pinned neighbor for each excluded label and the anchor.
+On any common vertex set, two labelings satisfying the auxiliary
+restrictions differ in at most \(B_0=q(q-1)(\ell-1)\) positions.
+Indeed \(\ell\) changes from one fixed label to another would
+give two possible monochromatic labels on the same \(\ell\)-set.
+
+We include the finite search argument. If the auxiliary
+restrictions are consistent, start with any labeling satisfying
+them and all pins. If there is no admissible extension of the
+anchor, record a violated rule on a bounded set. At each node
+record one such violation, using an auxiliary restriction if one
+fails, and branch on changing one as yet unchanged unpinned
+vertex of the violation to any other label. Stop at depth \(B_0\),
+recording also the violations at the leaves. Use the union of
+all the recorded sets and their certificates, including the
+anchor. For the auxiliary restrictions on this union we need
+only include certificates for all \(\ell\)-sets of the unpinned
+vertices recorded in the search. These certificates add only
+pinned vertices. The order is bounded. An admissible labeling
+of this subgraph extending the anchor would satisfy the auxiliary
+restrictions on the recorded unpinned vertices. It differs there
+from the starting labeling at most \(B_0\) times. At each violation
+some unchanged vertex would need to change to its value in this
+labeling. Following these branches contradicts the violation
+recorded at the leaf.
+
+If the auxiliary restrictions are inconsistent, take a minimal
+inconsistent set of unpinned vertices and single out one vertex
+\(v\). Start with a labeling of the remainder satisfying its
+auxiliary restrictions. For each possible label at \(v\), run the
+same search using only auxiliary violations on this set and
+keeping \(v\) fixed. The bound \(B_0\) now applies off \(v\).
+The same contradiction gives a bounded witness.
+Finally take the union of the witnesses over the boundedly many
+anchor labelings if none extends. This gives the required \(N\).
+\end{proof}
+
+\section{An algebraic optimum with square root constraints}
+\label{sec:program}
+
+We next encode the number \(\beta\) of \eqref{eq:budget}.
+It is important here that the number of labels required grow much
+more slowly than \(q\). We describe the optimization problem
+separately from its realization by hypergraphs.
+
+Use nonnegative variables \(z_i\), a common even positive
+integer \(J\), and the unit \(L=1/J\). We allow three kinds of
+constraints:
+\begin{enumerate}
+\item A unit constraint is \(z_i\ge L\).
+\item A linear constraint is \(\sum_i e_i z_i\ge0\), with
+\(e_i\in\{-1,0,1\}\).
+\item A pair constraint on \(i,j\) requires
+\begin{equation}\label{eq:soc}
+ z_i,z_j\ge L,\qquad
+     \sum_v e_v z_v\ge L-\sqrt{(z_i-L)(z_j-L)} ,
+\end{equation}
+where \(e_v\in\{-1,0,1\}\) and \(e_i=e_j=0\).
+\end{enumerate}
+The pairs are disjoint, and their endpoints do not carry unit
+constraints. A variable carries at most one unit constraint.
+We count the cost as the sum of the variables. The following
+robustness convention accounts for extra terms that will arise
+from cyclic windows. Each linear constraint and each radical
+inequality in \eqref{eq:soc} may have a separate nonnegative
+error added to its left side, at a cost equal to that error.
+Unit constraints and \(z_i,z_j\ge L\) have no errors.
+
+\begin{proposition}\label{prop:program}
+For \(\beta\) as in \eqref{eq:budget} and all sufficiently large
+\(q\), there is a system of these constraints of total size
+\((\log q)^{O_\alpha(1)}\) whose minimum cost, even with errors
+allowed, is \(\beta\). There is an optimum without errors and
+with \(z_i,z_j\le 2L\) on all pairs.
+Here size counts variables, constraints and nonzero coefficients.
+\end{proposition}
+
+\subsection{A polynomial with one negative coefficient}
+
+We record the arithmetic bounds used in the proof. Call an integer
+of magnitude at most \(q^{O_\alpha(1)}\) small in this section.
+A rational is of polynomial height if its numerator and
+denominator are small. The number \(\beta\) is an irrational
+fractional linear transform of \(\alpha\) with small integer
+coefficients, by \eqref{eq:conv} and \eqref{eq:budget}. Its degree
+is \(d\) and \(\beta\gg_\alpha q^{2-d}\), by the rational
+approximation bound used in Lemma~\ref{lem:low}. Set
+\[
+ J=2\left\lceil\frac{(\log q)^4}{2\beta}\right\rceil,\qquad
+                  N=\lfloor J\beta\rfloor,\qquad v=J\beta-N.
+\]
+Then \(J\) is small, \(N=(\log q)^4+O(1)\), and \(0<v<1\)
+has degree \(d\). Substituting the inverse fractional linear
+transform in the minimal polynomial of \(\alpha\) and clearing
+denominators gives an integral polynomial of degree \(d\) for
+\(v\) with small coefficients. In particular the distances of
+\(v\) from \(0,1\) and from its other conjugates are at least
+\(q^{-O_\alpha(1)}\). Indeed the roots have polynomially bounded
+moduli by the elementary root bound, the evaluations at \(0,1\)
+are nonzero integers, and the product of squared root differences
+times the leading coefficient to power \(2d-2\) is a nonzero
+integer.
+
+Choose rationals \(0<A<v<B'<1\) of polynomial height so that
+\[
+       r=\frac{B'-v}{v-A}\in[1/(20d),1/(10d)]
+\]
+and the interval is short compared to all the conjugate
+separations. For example take \(A,B'\) on a sufficiently fine
+dyadic grid with mesh \(q^{-O_\alpha(1)}\), approximating
+\(v-w\) and \(v+3w/(40d)\) for a suitably small inverse power
+\(w\) of \(q\). Under \(Y=(B'-X)/(X-A)\) the other conjugates
+are arbitrarily close to \(-1\), since \(Y+1=(B'-A)/(X-A)\).
+The monic polynomial of \(r\) has the form
+\[
+             P(Y)=\sum_{i=0}^d p_iY^i,\qquad
+             p_0<0,\qquad 0<c_d\le p_i\le C_d\quad(1\le i\le d),
+\]
+where the positive constants depend only on \(d\).
+Indeed the coefficients are uniformly close to those of
+\((Y-r)(Y+1)^{d-1}\), which have those strict signs on the
+indicated compact interval. The \(p_i\) have polynomial height
+by substitution.
+
+\subsection{The cost of a chain of geometric means}
+
+Work temporarily in units of \(L\), so a unit constraint has
+right side \(1\). Use an output \(u\) and numbers
+\(y_0,\ldots,y_d\) with the following requirements:
+\begin{equation}\label{eq:chain}
+ \begin{gathered}
+   y_0=u-A,\qquad y_1=B'-u,\qquad
+                \sum_{i=0}^d p_i y_i\le0,\\
+   y_i\ge0,\qquad
+      y_i\le\sqrt{y_{i-1}y_{i+1}}\quad(1\le i<d).
+ \end{gathered}
+\end{equation}
+The choice \(u=v,\ y_i=(v-A)r^i\) is feasible, with each
+variable between zero and one. It minimizes \(u\).
+
+For example, to see the role of the signs, take the illustrative
+target \(v=\sqrt2-1\) with \(A=1/4,\ B'=7/16\).
+The substitution in \(X^2+2X-1=0\) gives
+\(112Y^2+104Y-17=0\) after clearing denominators and changing
+sign. The constraints are
+\[
+          112 y_2+104 y_1\le17y_0,\qquad y_1^2\le y_0y_2 .
+\]
+Here \(y_0>0\), since otherwise \(y_1=0\) and \(B'=A\).
+Dividing by \(y_0\) and eliminating \(y_2\) bounds \(y_1/y_0\)
+above by the positive root. As \((B'-u)/(u-A)\) decreases in
+\(u\), this is a lower bound on \(u\). Equality is attained at
+\(v\). In higher degree the geometric mean inequalities play the
+same role, and we need the bound to survive errors.
+
+Suppose the two equations and the polynomial inequality hold
+with additive errors of magnitude at most \(E\), and suppose
+\begin{equation}\label{eq:tangent}
+           2y_i\le r y_{i-1}+r^{-1}y_{i+1}+E
+                           \qquad(1\le i<d).
+\end{equation}
+The exact geometric mean constraints imply these inequalities
+with zero error by the arithmetic-geometric mean inequality.
+Writing \(D_i=y_i-r y_{i-1}\) gives
+\(D_{i+1}\ge rD_i-rE\). Summing the resulting bounds gives
+\[
+            y_i-r^i y_0\ge i r^{i-1}D_1-O_d(E)
+                                      \qquad(1\le i\le d).
+\]
+Multiply by \(p_i>0\) and sum. Since \(P(r)=0\), the left side
+sums to \(\sum_{i=0}^d p_i y_i\). Thus
+\(P'(r)D_1\le O_d(E)\). Using \(P'(r)\ge c_d\) and
+\(D_1=(1+r)(v-u)+O(E)\), we obtain
+\begin{equation}\label{eq:robust}
+                         u\ge v-O_d(E).
+\end{equation}
+Only bounded coefficients enter this estimate, even when the
+isolating interval is very short.
+
+\subsection{Signed linear inequalities and the total cost}
+
+\begin{proof}[Proof of Proposition~\ref{prop:program}]
+Continue in units of \(L\). We detail the encoding so that a
+large rational denominator never requires that many labels.
+Introduce two unit variables \(l,l'\ge1\). In the linear
+requirements of \eqref{eq:chain} replace \(A,B'\) by \(Al,B'l\).
+The exact target is now \(u=vl\). The proof of \eqref{eq:robust}
+gives the same error bound with \(v\) replaced by \(vl\).
+
+Here and below an equation is imposed as two opposite
+inequalities. A linear relation with a bounded number of rational
+coefficients of polynomial height can be imposed by
+\(O_\alpha(\log q)\) signed linear inequalities and auxiliary
+variables. Clear denominators and divide the resulting integer
+coefficients by a common \(2^m\) so that their largest absolute
+value is in \([1/2,1)\). In each of our three relations the
+largest original absolute coefficient is bounded above and
+bounded away from zero in terms of \(d\). Consequently this
+normalization changes the scale by a factor bounded above and
+below in terms of \(d\). To generate a multiple of an input \(x\)
+with coefficient of magnitude \(a/2^m\), start at \(w_0=0\)
+and use the binary digits \(a_j\) of \(a\), least significant
+first, in
+\[
+           w_j+w'_j=w_{j-1}+a_jx,\qquad w'_j=w_j
+                                      \quad(1\le j\le m).
+\]
+Use distinct new variables in each chain and omit \(w_0\) in
+the first relation. Then \(w_m=ax/2^m\). Use the appropriate
+signs when summing the outputs. If the sum of errors in these
+signed inequalities is \(E_1\), the original relations hold
+to \(O_d(E_1)\): at each step the previous error is halved,
+and the new errors enter with coefficients of magnitude at
+most one. All auxiliary variables are in \([0,1]\) at the
+target \(l=1\).
+
+Fix positive integers \(K,H\), to be chosen in that order
+depending only on \(d\). For each \(1\le i<d\) use \(K\)
+disjoint pairs of new variables \(X,Y\) with linear equations
+\[
+             X=l+y_{i-1},\qquad Y=l+y_{i+1}.
+\]
+Give each pair the constraint
+\begin{equation}\label{eq:pairchain}
+         X,Y\ge1,\qquad l-y_i\ge1-\sqrt{(X-1)(Y-1)} .
+\end{equation}
+At the target all these variables are in \([1,2]\).
+Call all variables introduced so far except \(l,l',u\) the
+data variables. For each data variable \(x\) add its own
+nonnegative companion \(\bar x\) and impose
+\(x+\bar x\ge l+l'\). At the target \(l=l'=1\) choose the
+companion for equality.
+
+Repeat every signed linear inequality, including those for
+companions, \(H\) times, with independent error allowances.
+Let \(F\) be the sum of the errors on these linear constraints
+and \(G\) that on the radical inequalities. Retaining a least
+error copy of each linear inequality gives total error at
+most \(F/H\). For each \(i\) choose a pair with radical error
+at most \(G/K\). Since
+\(2\sqrt{(X-1)(Y-1)}\le r(X-1)+r^{-1}(Y-1)\),
+\eqref{eq:pairchain} gives \eqref{eq:tangent} with error at most
+\[
+                 O_d\big(l-1+F/H+G/K\big).
+\]
+In this estimate \(r^{-1}\le20d\). Combining with the linear
+relations in \eqref{eq:chain} and \eqref{eq:robust} gives
+\begin{equation}\label{eq:pay}
+           u\ge vl-C'_d\big(l-1+F/H+G/K\big).
+\end{equation}
+The constant is independent of both repetition counts.
+
+If there are \(m_0\) data variables, the sum of the variables
+including companions, with errors charged, is at least
+\[
+      (m_0+1)(l+l')+u+F+G-F/H.
+\]
+Choose \(K>C'_d+1\) and then \(H>C'_d+2\).
+We may include a fixed number of additional data variables
+with companions to ensure \(m_0+1>C'_d\). By \eqref{eq:pay}
+the excess of the cost over \(2(m_0+1)+v\) is at least
+\[
+\begin{aligned}
+ &(m_0+1+v-C'_d)(l-1)+(m_0+1)(l'-1)\\
+ &\qquad+\big(1-(C'_d+1)/H\big)F+\big(1-C'_d/K\big)G\ \ge\ 0 .
+\end{aligned}
+\]
+Equality holds at the target with zero errors.
+We have \(m_0=O_\alpha(\log q)\),
+so for large \(q\) we can add \(N-2(m_0+1)\) more unit
+variables, without companions, to reach a minimum of \(N+v\).
+The total size is polynomial in \(\log q\). Multiplication by
+\(L\) transforms the constraints to the stated form and gives
+minimum cost \((N+v)/J=\beta\).
+\end{proof}
+
+\section{Realizing the constraints in graph links}
+\label{sec:links}
+
+We finish the codegree construction. Fix a sufficiently large
+upper convergent and the system of Proposition~\ref{prop:program}.
+Assign each variable to a distinct low index of
+Lemma~\ref{lem:low}, and identify the variable with that index.
+The normalized surplus \(f_i/x_B\) in the pure window at \(i\)
+will be \(z_i\). In the description of the rules the labels
+are fixed, but no class sizes are prescribed.
+
+\subsection{A graph inequality and its equality cases}
+
+If a graph on two disjoint nonempty classes \(U,V\) is
+\(K_{J+1}\)-free, let \(D_U,D_V,D_{UV}\) denote the proportions
+of missing pairs within \(U\), within \(V\), and between them.
+Use independent uniform draws, counting the diagonal as missing.
+The weighted Tur\'an bound gives for all \(s_1,s_2\ge0\)
+\[
+    D_U s_1^2+2D_{UV}s_1s_2+D_Vs_2^2\ge L(s_1+s_2)^2.
+\]
+Indeed, give the classes masses \(s_1,s_2\) distributed uniformly
+within each. For the maximum edge weight at fixed total mass one
+can merge nonadjacent vertices onto one of them without decreasing
+the objective. The remaining clique has at most \(J\) vertices.
+Cauchy's inequality on the diagonal gives the bound. The
+inequality persists under averaging over any collection of these
+graphs on the same classes. Writing \(D\) for the averaged values,
+we get
+\begin{equation}\label{eq:clique}
+  D_U,D_V\ge L,\qquad
+        D_{UV}\ge L-\sqrt{(D_U-L)(D_V-L)}
+\end{equation}
+by varying the ratio of the two masses. The one-class version
+gives \(D_U\ge L\).
+
+For every \(0\le e,f\le L\) there is a random complete
+\(J\)-partite graph attaining the three missing probabilities
+\(L+e,L+f,L-\sqrt{ef}\) on distinct vertices of these types.
+Fix a vector \(w\) with \(J/2\) entries \(1/\sqrt J\) and \(J/2\)
+entries \(-1/\sqrt J\). Give each vertex of \(U\) and \(V\)
+an independent part with respective laws
+\[
+               L\mathbf 1+\sqrt e\, w,\qquad
+               L\mathbf 1-\sqrt f\, w .
+\]
+These are probability vectors. Their squared norms and inner
+product give the stated probabilities. For a single class use
+the uniform law.
+
+\subsection{Windows for testing a signed sum}
+
+Take integer representatives in a short interval
+\((-\theta q,0)\) of Section~\ref{sec:inverse}, with \(B=0\)
+immediately to the right. We will use a collection of additional
+root types given by multisets of \(\ell\) labels, each with a
+specified set of allowed completing labels. In particular we
+can give a root a window testing any signed sum of the variables,
+with a small number of auxiliary indices. Here is the precise
+operation.
+
+For a given signed sum \(\sum_i e_i z_i\), choose a fresh
+index \(\rho\) to the right of all variable indices in the short
+interval. Begin with \(W_\rho\). For a family of disjoint
+intervals \((P,D]\) strictly to the left of \(\rho\) in this
+interval, use the row
+\begin{equation}\label{eq:shift}
+       w=\mathbf 1_{W_\rho}+
+                  \sum_{(P,D]}(\mathbf 1_{W_P}-\mathbf 1_{W_D}).
+\end{equation}
+Each difference inserts \((P,D]\) and removes \((P+b,D+b]\),
+so this is a zero-one row with \(b\) entries equal to one.
+Indeed the whole short interval has length smaller than both
+\(b\) and \(q-b\). The row includes \(B\).
+For \(e_i=1\) start an interval at \(i\) and end just to its
+right at a fresh index. For \(e_i=-1\) end an interval at
+\(i\) and start just to its left at a fresh index. All other
+endpoints and \(\rho\) are auxiliary indices, fresh for each
+test. We will occasionally insert a further interval with two
+fresh endpoints to include specified labels.
+
+With \(Cx=\delta\mathbf 1+x_B z\) on all indices, the resulting
+window has mass
+\begin{equation}\label{eq:row}
+            wx=\delta+x_B\left(\sum_i e_i z_i+
+                        \sum_{j\in P_+}z_j-\sum_{j\in P_-}z_j\right).
+\end{equation}
+Here \(P_+,P_-\) are disjoint auxiliary sets, also disjoint
+between tests. Thus if this window needs to supply mass
+\(\delta+x_B D_0\), the inequality
+\(\sum_i e_i z_i+\sum_{j\in P_+}z_j\ge D_0\) follows. It is
+exact without the extra term when the auxiliary variables are
+zero. This is the reason for allowing paid errors in
+Proposition~\ref{prop:program}.
+
+We detail the placement of all the labels. Use the separated
+variable indices of Lemma~\ref{lem:low}, leaving space on
+either side of each one for the fresh starts and ends above.
+To their right put the additional root labels described below
+in disjoint blocks, followed by all the \(\rho\)'s, still to the
+left of \(B\). For \(\ell\ge3\) the blocks used with a window
+\(W_i\) for a variable \(i\) are therefore wholly inside that
+window. The number of labels and the spacing needed for any
+operation are polynomial in \(\log q\), so this placement is
+possible by Lemma~\ref{lem:low} with a sufficiently large fixed
+exponent. We can leave a polynomial number of unused consecutive
+indices on both sides of every variable for insertions. In
+particular, no auxiliary index need be a root label or a variable
+index.
+
+\subsection{Rules on roots and links}
+
+All pure roots obey their usual windows. For every linear
+constraint take a private pair of labels \(a_1<a_2\) in an
+additional block. Use the root type \(a_1^{\ell-1}a_2\), with
+the signed window \eqref{eq:shift} for the constraint. Insert
+also a short interval containing \(a_1\) and excluding \(a_2\),
+with fresh endpoints. This agrees with the pure windows: adding
+\(a_1\) creates a pure root of label \(a_1\) completed by \(a_2\),
+which is allowed. When \(\ell=2\), adding \(a_2\) creates a
+pure root of label \(a_2\) completed by \(a_1\), which is
+excluded. For \(\ell>2\) the latter case creates no pure root.
+
+For the unit and pair constraints we use graph links.
+Write \(V_i\) for the class of label \(i\). For a set \(T\)
+of \(\ell-1\) vertices, its graph link has as edges the pairs
+outside \(T\) that complete it to an edge of the \(k\)-graph.
+
+\paragraph{The case \(\ell=2\).}
+For each vertex \(w\in V_B\) impose the following rules.
+For a unit at \(i\), the link of \(w\) on \(V_i\) must be
+\(K_{J+1}\)-free. For a pair on \(i,j\), say \(i<j\) in our
+short interval, impose the same prohibition on \(V_i\cup V_j\).
+The diagonal tests are on pure roots. Give the mixed root with
+labels \(i,j\) the signed window for the radical inequality,
+inserting one extra short interval containing \(i\) but excluding
+\(j\), with fresh endpoints. This can be done since neither
+\(i\) nor \(j\) occurs in the signed sum. As before the choices
+at \(i,j\) agree with the pure windows. All three windows include
+\(B\).
+
+\paragraph{The case \(\ell\ge3\).}
+For a pair on \(i,j\), take a private block of labels
+\(a_1<a_2<h_0\). Use the following three root types and windows:
+\[
+\begin{array}{c|c}
+     a_1^2 h_0^{\ell-2}    & W_i\\
+     a_2^2 h_0^{\ell-2}    & W_j\\
+     a_1 a_2 h_0^{\ell-2} & \text{signed window for the radical inequality}.
+\end{array}
+\]
+Insert a short interval containing the entire block in the third
+window, so all three windows contain the block and \(B\).
+For each \((\ell-2)\)-set \(T\) in \(V_{h_0}\) and every
+\(w\in V_B\), forbid \(K_{J+1}\) in the graph link of
+\(T\cup\{w\}\) on \(V_{a_1}\cup V_{a_2}\). For a unit at \(i\)
+use only the first root type, its window and the one-class
+prohibition, with a private block \(a_1<h_0\).
+
+For the compatibility check, regard every variable pair carrying
+a graph link in the case \(\ell=2\) as a block of its own.
+Call all variable labels and all labels in the private blocks
+special. Distinct blocks of
+nonpure tests have disjoint label sets, and a set of order
+\(\ell+1<2\ell\) cannot contain roots from two blocks. For the
+pair blocks with \(\ell\ge3\), overlaps between nonpure tests
+can occur only if the extra vertex has a label in that block,
+which all three windows allow. A pure root in such an overlap
+can occur only for \(\ell=3\) on three vertices of label \(a_i\)
+completed by \(h_0\), an allowed direction. The same check
+applies to a unit block. The remaining cases with a pure root
+were checked above. Multiple copies of one root type give the
+same test on the remaining label. Finally a clique restriction
+concerns a completion at \(B\), which is not a label in any
+block. Each edge subject to a link restriction determines the
+block, the vertex \(w\), and, when present, the set \(T\)
+uniquely. The link rules thus concern separate choices of pairs
+in these graphs.
+
+\subsection{The two degree bounds}
+
+\begin{proposition}\label{prop:cod}
+Every real algebraic \(\alpha\in[0,1)\) is the codegree
+Tur\'an density of a finite family of \(k\)-graphs for every
+\(k\ge3\).
+\end{proposition}
+\begin{proof}
+The rational case is due to Gao, Pikhurko, Rong and
+Sun~\cite{GPRS}. Assume \(\alpha\) irrational.
+All the rules above are finite prohibitions on labeled
+subgraphs, including the link cliques. Let \(\mathcal F\)
+consist of the \(k\)-graphs of order at most \(N_0\) admitting
+no valid labeling, where \(N_0\) is the bound of
+Lemma~\ref{lem:pin} for these rules.
+
+For the lower bound, take an optimum without errors from
+Proposition~\ref{prop:program}. Extend \(z\) by zero off its
+variable indices. They are low, so \eqref{eq:budget} and its
+converse give proportions \(x\) satisfying
+\(Cx=\alpha\mathbf 1+x_B z\).
+Use class sizes \(nx_i+O(1)\). Include all edges permitted by
+the windows, subject to the following additional decisions in
+the indicated graph links. In every unit link take a random
+complete \(J\)-partite graph with uniform part probabilities.
+In a pair link use the two laws following \eqref{eq:clique}
+with \(e=z_i-L,\ f=z_j-L\), which are in \([0,L]\).
+Choose independently for distinct links. These choices satisfy
+all clique prohibitions.
+
+At every designated root the mass of its window, less the
+expected missing fraction at \(B\) times \(x_B\), is at least
+\(\alpha\). For a unit the loss at \(B\) is \(L\). On a pair
+the two diagonal losses are \(z_i,z_j\), respectively, covered
+by the windows \(W_i,W_j\), and the cross loss is
+\(L-\sqrt{(z_i-L)(z_j-L)}\), covered by
+\eqref{eq:row} and \eqref{eq:soc}. Linear constraints have no
+link loss. Pure windows not subject to clique restrictions have
+mass at least \(\alpha\). The compatibility just verified makes
+these valid counts for each of the roots. For a fixed root
+subject to link restrictions, distinct completing vertices
+at \(B\) give independent decisions. Bounded differences and
+a union bound over \(O(n^\ell)\) roots give simultaneous error
+\(o(n)\) in the degrees for some realization.
+
+For an \(\ell\)-set of any other type, a failure can arise only
+by adding a vertex whose label occurs in the root, is special, or is \(B\). Indeed a new pure root requires
+a repeated label, and any new nonpure test requires a special
+label. The total mass of these labels is \(o_{q\to\infty}(1)\),
+since \(\max_j x_j\le m_*+t_*\le2/q\) and the number of
+special labels is polynomial in \(\log q\). Choose \(q\) large
+enough that this mass is less than \(1-\alpha\), then let \(n\)
+tend to infinity with \(q\) fixed. This proves the lower bound.
+
+For the upper bound, suppose along a sequence of orders tending
+to infinity that \(\mathcal F\)-free hosts have minimum codegree
+at least \((\alpha+\varepsilon)n\) for some fixed
+\(\varepsilon>0\). By Lemma~\ref{lem:pin} they have valid
+labelings. Pass to limiting proportions \(x\). The support of
+\(x\) is all labels: otherwise for every positive class a pure
+root gives successor mass at least \(\alpha\), contradicting
+Lemma~\ref{lem:cycle} with reversed order and the record
+property. Hence
+\[
+         Cx=\delta\mathbf 1+x_B z,\qquad
+              \delta=\alpha+\varepsilon,\qquad z\ge0
+\]
+for some vector on all labels. By \eqref{eq:budget} its sum
+is strictly less than \(\beta\).
+
+Average missing pair proportions in each link rule over \(w\)
+and, if present, \(T\), and pass to a further subsequence so that
+all these averages have limits. The constraints
+\eqref{eq:clique} hold for these limits. To see their effect,
+average the degree of a root of any one designated type over
+all its choices. Outside \(V_B\) it has at most the permitted
+window mass there. Inside \(V_B\) it loses at least \(x_B\)
+times the corresponding average missing proportion. Indeed
+averaging over the root and then the completing vertex is
+the same as averaging over the graph links and the two
+endpoints. The diagonal convention incurs \(o(1)\) after
+normalization since every class has positive limiting mass.
+
+It follows for a unit that \(z_i\ge L\). On a pair the diagonal
+bounds give \(z_i\ge D_U\ge L\), \(z_j\ge D_V\ge L\).
+The cross window must have mass at least
+\[
+             \delta+x_B D_{UV}
+             \ \ge\ \delta+x_B
+                       \big(L-\sqrt{(z_i-L)(z_j-L)}\big).
+\]
+The linear windows must have mass at least \(\delta\).
+By \eqref{eq:row}, the variable coordinates therefore satisfy
+the system if we charge the positive auxiliary coordinates in
+each window as its error. These coordinates are disjoint and
+outside the variable indices. Hence the cost is at most the sum
+of the full vector, strictly below \(\beta\). This contradicts
+Proposition~\ref{prop:program} and proves the assertion.
+\end{proof}
+
+\section{Independent restrictions on the root vertices}
+\label{sec:boxes}
+
+We strengthen the upper bound by allowing exceptional roots.
+This will give the simultaneous assertion of
+Theorem~\ref{thm:main}. The family may be enlarged by taking
+nonmembers of a larger but still bounded order. We retain the
+same constructions for the lower bound.
+
+For a sequence of \(k\)-graphs \(H_n\) on vertex sets \(V\)
+of size \(n\) and a number \(d_0\), the box condition is
+\begin{equation}\label{eq:box}
+ \sum_{x_i\in X_i,\ i\le\ell}
+   \ \sum_{x_i\in V,\ i>\ell}
+       \big(\mathbf 1_{H_n}(x_1,\ldots,x_k)-d_0\big)
+                                  \ge-o(n^k)
+\end{equation}
+uniformly in \(X_1,\ldots,X_\ell\subseteq V\).
+The edge indicator is zero on repeated vertices.
+The largest asymptotically possible \(d_0\) for
+\(\mathcal F\)-free graphs, interpreted as a supremum, is the
+independent vertex-set density \(\rho_\ell(\mathcal F)\) of
+Li and Liu~\cite{LL}. Including tuples with repeated vertices in
+the subtraction changes the estimate by \(O_k(n^{k-1})\).
+Below \(\alpha<d_0\le1\).
+An ordered \(\ell\)-tuple is called high if it has distinct
+vertices and its underlying set has normalized degree at least
+\(d_1=(\alpha+d_0)/2\). Write \(G_n\) for the set of high
+tuples. Since every normalized degree is at most one, there
+is a fixed \(\xi>0\) such that for all boxes \(Q\subseteq V^\ell\),
+\begin{equation}\label{eq:high}
+                    |G_n\cap Q|\ge\xi |Q|-o(n^\ell).
+\end{equation}
+For instance take \(\xi=(d_0-d_1)/(1-d_1)\), by counting
+ordered completions with normalization \(n^{k-\ell}\).
+
+Two obstacles arise from this weaker assumption. A random sample
+can contain roots of very small degree. Moreover, in the
+codegree case two labelings of a large set might disagree on many
+vertices if their common monochromatic roots all have small
+degree. We give a sampling argument for the first issue and a
+finite coloring argument for the second. In both arguments the
+order of the forbidden graphs must be independent of
+\(d_0-\alpha\).
+
+\subsection{Two elementary facts about relations}
+
+A relation of arity \(p\) on \(V\) is a subset of \(V^p\).
+Given a partition of \(V\), call an ordered tuple of its cells
+\(U_1,\ldots,U_p\) regular for a relation \(R\) with error
+\(\epsilon\) if, writing \(a\) for its density on the product,
+\begin{equation}\label{eq:reg}
+ \left|\sum_{x_i\in Y_i}\big(\mathbf 1_R(x_1,\ldots,x_p)-a\big)\right|
+                       \le\epsilon\prod_i|U_i|
+                 \qquad(Y_i\subseteq U_i).
+\end{equation}
+Cells may repeat, and each coordinate is summed independently.
+
+For a fixed finite list of relations and \(\epsilon>0\) there
+is a partition with a bounded number of cells such that for
+each relation the probability of an irregular tuple of cells,
+sampled independently by their masses, is at most \(\epsilon\).
+Here and below the bound may depend on the list of arities
+and \(\epsilon\). To see this take as energy the sum over the
+relations of the mean squared cell-product densities. Refinement
+never decreases energy. If a relation has more than
+\(\epsilon\) irregular mass, refine simultaneously by the
+coordinate subsets in one witness to \eqref{eq:reg} on every
+irregular product for that relation. The increase on each such
+product in conditional mean square is at least \(\epsilon^2\)
+by Cauchy's inequality applied to the witness. The energy
+increase is at least \(\epsilon^3\), and at each step the new
+number of cells is bounded in terms of the old one and the
+arity. This proves the assertion.
+
+We also use a counting observation. Suppose finitely many tests
+on independent variables involve sets of positions meeting
+pairwise in at most one position. Each position has its own
+uniform cell law. Suppose each test is membership in a relation
+on a regular tuple of cells. The probability of passing all
+tests differs from the product of their densities by at most
+\(\epsilon\) times the number of tests. Replace the indicators
+by their densities one at a time. With variables outside the
+test fixed, the remaining factors depend separately on its
+coordinates. Thus \eqref{eq:reg} applies, also for factors in
+\([0,1]\) by integrating level sets.
+
+We will need sparse systems of tests on copies of positions.
+Here is a convenient elementary form. For a fixed list of
+ordered tuples of distinct positions, of possibly different
+positive arities, replace each position by \(m\) copies.
+For fixed \(\zeta>0\) and all sufficiently large \(m\) there
+is a collection of \(O(m)\) lifted tests, with these properties:
+\begin{enumerate}
+\item Any two tests share at most one copy, and each copy occurs
+in \(O(\log m)\) tests.
+\item For each original tuple and each choice of at least
+\(\zeta m\) copies in each of its positions, at least \(m\)
+of its lifts use only these choices.
+\end{enumerate}
+We allow repeated unary tests. For a tuple of arity \(p\),
+choose \(C m\) independent uniform lifts. Each prescribed box
+receives at least \(2m\) lifts except with probability
+\(\exp(-\Omega(C\zeta^p m))\) for large enough \(C\), by the
+binomial lower tail bound. There are at most \(2^{pm}\) boxes.
+A union bound and the binomial upper tail give the desired
+incidence bound. The expected number of pairs sharing two or
+more copies is \(O(1)\). Delete one test from each offending
+pair, choosing an outcome with fewer than \(m\) deletions.
+The same argument works for one set of \(m\) positions and
+uniform ordered \(\ell\)-tuples of distinct positions in it,
+with the boxes allowed to overlap: each box has at least
+\((\zeta m)^\ell-O_\ell(m^{\ell-1})\) distinct tuples.
+
+\subsection{An anchor with high roots in every large box}
+
+\begin{lemma}\label{lem:tilt}
+Fix \(\gamma,\zeta>0\). For every sufficiently large \(m\),
+depending only on \(k,\ell,\gamma,\zeta\), there is, for all
+large \(n\), an \(m\)-set \(A\) in \(H_n\) such that every box
+\(X_1\times\cdots\times X_\ell\) in \(A\) with
+\(|X_i|\ge\zeta m\) contains a high root whose normalized degree
+in \(H_n[A]\) is at least \(\alpha-\gamma\).
+\end{lemma}
+\begin{proof}
+We first find functions \(w_n:V^\ell\to[0,2/\xi]\) supported
+on \(G_n\), with
+\begin{equation}\label{eq:weight}
+        \sup_{Q\ \mathrm{box}}
+           \left|n^{-\ell}\sum_{x\in Q}(w_n(x)-1)\right|=o(1).
+\end{equation}
+Use the partition above for \(G_n\) at error \(\epsilon\).
+On a regular product of density \(a\ge\xi/2\) take
+\(w_n=\mathbf 1_{G_n}/a\) and elsewhere take zero. At fixed
+\(\epsilon\) the total mass of products of density less than
+\(\xi/2\) is \(o(1)\) by \eqref{eq:high}, since their number
+is bounded. Summing \eqref{eq:reg} proves an error bound
+\(2\epsilon/\xi+\epsilon+o(1)\). Letting \(\epsilon\) tend to
+zero sufficiently slowly gives \eqref{eq:weight}.
+
+Take a collection \(\mathcal L\) of ordered roots on \(m\)
+positions from the last version of the sparse construction.
+Draw \(m\) independent uniform vertices \(X_i\), and change
+their joint law by the weight
+\[
+                         \prod_{e\in\mathcal L} w_n(X_e)
+\]
+divided by its expectation. For fixed \(m\) this expectation
+is \(1+o(1)\). Indeed the counting argument for tests meeting
+in at most one position applies with \eqref{eq:weight} in
+place of \eqref{eq:reg}, replacing each factor by 1. The
+factor bounds depend on \(\xi,m\), harmless as \(n\) tends
+to infinity first. Under the new law every marked root is
+high, and all vertices are distinct with probability \(1-o(1)\).
+More generally, when evaluating a bounded function of some
+positions, every factor meeting those positions in at most one
+place may be removed with error \(o(1)\) by the same argument.
+
+Fix \(e\in\mathcal L\). Write \(D(X_e)\) for the edge
+probability upon completing \(X_e\) with \(s=k-\ell\)
+independent uniform vertices from \(V\). The sample degree
+\(D_A(e)\) is the average of the edge indicators over the
+\(s\)-subsets of positions outside \(e\). We claim under the
+new law that
+\begin{equation}\label{eq:tilt}
+  \mathbb E (D_A(e)-D(X_e))^2
+                     =O_{k,\ell,\zeta}(\log m/m)+o_n(1).
+\end{equation}
+Expand the square using two completion sets of positions
+\(S,S'\). Except for a fraction \(O(\log m/m)\), these are
+disjoint and every other marked root meets \(e\cup S\cup S'\)
+in at most one position. Indeed \(O(\log m)\) roots meet \(e\),
+each in at most one position, and for each of the remaining
+\(O(m)\) roots the chance of two hits is \(O(1/m^2)\).
+For a good pair remove every factor except that at \(e\).
+The centered indicators on \(S,S'\) then have product of
+conditional mean zero given \(X_e\). For exceptional pairs the
+product has magnitude at most one under the new probability
+law. This proves \eqref{eq:tilt} with its leading constant
+independent of the degree margin.
+
+On the support of the new law, \(D(X_e)\ge d_1-O(1/n)\).
+By \eqref{eq:tilt} the expected number of marked roots of
+sample degree below \(\alpha-\gamma\) is \(O(\log m/\gamma^2)
++o_n(1)\). Take \(m\) sufficiently large and then \(n\) large
+so that some outcome has distinct vertices and fewer than
+\(m\) such failures. Each required box has at least \(m\)
+marked roots, proving the lemma.
+\end{proof}
+
+\subsection{The upper bound for at least two completing vertices}
+
+In the pure rule of Section~\ref{sec:windows} the following
+strengthening of Lemma~\ref{lem:all} suffices. For suitably
+small fixed \(\gamma,\zeta>0\) and large \(m\), if every
+mark-label class of size at least \(\zeta m\) contains a pure
+root of sample degree at least \(\alpha-\gamma\), then every
+label occurs in some such large class. The proof is identical
+by compactness: otherwise let \(\zeta,\gamma\to0\) and
+\(m\to\infty\), so every class of positive limiting mass supplies
+a test and the missing label has limiting mass zero. The same
+statement holds with no marks in the codegree case by reversal
+of the cyclic order.
+
+For \(s\ge2\) use the anchor of Lemma~\ref{lem:tilt} instead
+of the sample in Section~\ref{sec:realize}. For every valid
+assignment to the anchor, each required pure root can now
+be chosen high. Every required mixed root can also be chosen
+high, using its two large reserved classes as the coordinate
+sets of a box. The counting inequalities on the complement
+of the anchor hold with \(d_1\) in place of
+\(\alpha+\varepsilon\). The same bounded witnesses therefore
+prove \(\rho_\ell(\mathcal F)\le\alpha\). Crucially, \(m\)
+was fixed without using \(d_0-\alpha\).
+
+For rational codegree \(\alpha=b/q\in(0,1)\) in lowest terms,
+use only pure successor windows on \(q\) equally sized classes,
+as in Gao et al.~\cite{GPRS}. A pure root has degree
+\((\alpha+o(1))n\). A nonpure root can form a pure root with
+a new vertex of at most two labels, so its degree is sufficient
+when \(b\le q-2\). For \(b=q-1\) all its completions are
+permitted, since only monochromatic edges are excluded.
+For the upper bound choose high pure roots of every label on
+the anchor. Their degrees sum to more than \(bn\) by a linear
+margin. Some vertex outside the anchor completes more than
+\(b\) of them and rules out this labeling. One such vertex per
+anchor labeling gives a witness of order at most \(m+q^m\).
+Thus the simultaneous assertion holds also in this case.
+
+\section{Coloring a sample in the codegree case}
+\label{sec:boxcode}
+
+We finish with irrational codegree. The key point is that an
+\(\ell\)-set of unpinned vertices now has at most one possible
+monochromatic label only when it is high. We show how to use
+these restrictions, which are dense on boxes, as if every
+\(\ell\)-set had one. The resulting coloring will be on a
+large sample. This suffices because the final upper bound in
+Section~\ref{sec:links} uses averages on products of classes.
+
+\subsection{A local coloring criterion for random samples}
+
+Consider a finite list of relations on a common vertex set.
+For each relation of arity \(p\) specify a list of forbidden
+color tuples in \([q]^p\). A coloring is legal if it avoids
+these tuples on the relation. Only tuples of distinct vertices
+are tested. Some relations of arity \(\ell\) are designated
+auxiliary. On each of them at most one monochromatic color
+tuple is allowed.
+
+\begin{lemma}\label{lem:boxcsp}
+There is an integer \(C_0\) depending only on \(q,\ell\) and
+the finite list of relation types and restrictions, with the
+following property. Suppose in a sequence of such structures
+the union of the auxiliary relations satisfies \eqref{eq:high}
+for some fixed \(\xi>0\). If every subset of size at most
+\(C_0\) is legally colorable, then for each fixed \(M\) a
+uniform sample of \(M\) vertices is legally colorable with
+probability tending to one.
+\end{lemma}
+\begin{proof}
+First suppose that every \(\ell\)-set has an ordering in some
+auxiliary relation. Any two colorings satisfying the auxiliary
+rules on the same vertex set differ on at most
+\(B_0=q(q-1)(\ell-1)\) vertices. The finite search in the
+last two paragraphs of Lemma~\ref{lem:pin}, with no pins or
+anchor, shows that failure of legal colorability has a witness
+of order at most some fixed \(K\). Here all the auxiliary
+restrictions on a recorded set are already present, so no
+additional certificates are needed.
+
+For every uncolorable structure on at most \(K\) positions,
+list all its relation tuples. Apply the sparse construction of
+Section~\ref{sec:boxes} with \(\zeta=1/q\), viewing each tuple
+as a separate test, and keeping the relation of that test on
+each lift. The lifted structure is still uncolorable. Indeed,
+taking a most frequent color in each part of a legal coloring
+would give a legal coloring on the original positions.
+Every two lifted tests meet in at most one position. There
+are only finitely many original structures to consider.
+Choose \(C_0\) to bound the orders of these lifts, and let
+\(D_0\ge1\) bound the number of tests in any of them.
+These constants use neither \(\xi\) nor \(M\).
+
+Fix \(M\) and choose a small \(\tau>0\) with \(s_0\tau<\xi/2\),
+where \(s_0\) is the number of auxiliary relation types.
+Take a partition regular for the whole list, with error
+\(\epsilon>0\) so small that \(D_0\epsilon<\tau^{D_0}/2\).
+Draw \(M\) independent uniform vertices, which are distinct
+with probability tending to one. On their positions put a
+relation whenever its density on the corresponding tuple of
+cells is at least \(\tau\), testing distinct positions.
+With probability \(1-O_M(\epsilon+\tau)-o(1)\) the following
+all hold, with constants allowed to depend on the fixed list.
+\begin{enumerate}
+\item Every tested tuple of cells is regular, and all sampled
+cells have size tending to infinity, say at least \(\sqrt n\).
+\item Every actual relation tuple on the sample occurs in the
+structure on its positions.
+\item Every \(\ell\)-tuple of distinct positions belongs to an
+auxiliary relation of that structure.
+\end{enumerate}
+For the first assertion use a union bound and the bound on
+the number of cells. For the second, the probability of an
+actual relation on products of density below \(\tau\) is at
+most \(\tau\) for each tuple. For the third, the total mass
+of cell products with auxiliary union density below \(\xi/2\)
+is \(o(1)\) by \eqref{eq:high}, at fixed partition bound.
+
+If the structure on the positions were uncolorable, its
+complete auxiliary coverage would give an uncolorable
+substructure of order at most \(K\). Draw the vertices of
+its lift independently in the cells of their corresponding
+positions. The counting observation of Section~\ref{sec:boxes}
+gives probability at least
+\(\tau^{D_0}-D_0\epsilon>0\) that all lifted tests hold.
+Repeated vertices have probability \(o(1)\). This would give
+an uncolorable set of at most \(C_0\) actual vertices, a
+contradiction. A legal coloring on the positions is legal on
+the sample by the second assertion. Letting \(\tau,\epsilon\)
+tend to zero proves the lemma.
+\end{proof}
+
+\subsection{Sampling the box inequality}
+
+\begin{lemma}\label{lem:boxsample}
+From a sequence satisfying \eqref{eq:box}, a uniform induced
+sample of order tending to infinity sufficiently slowly satisfies
+the same condition with probability tending to one, with
+an error tending to zero after normalization.
+\end{lemma}
+\begin{proof}
+Here are details to keep the order of the quantifiers explicit.
+Write \(f=\mathbf 1_{H_n}-d_0\). Draw \(M\) independent uniform
+vertices \(X_1,\ldots,X_M\). Consider the minimum of
+\[
+    M^{-k}\sum_{j_1,\ldots,j_k=1}^M
+        f(X_{j_1},\ldots,X_{j_k})\prod_{i=1}^{\ell} b_i(j_i)
+\]
+over functions \(b_i:[M]\to\{0,1\}\).
+We approximate a minimizing choice one coordinate at a time.
+With all other choices fixed, the objective in coordinate \(i\)
+is \(M^{-1}\sum_j b_i(j)s(j)\), where \(s(j)\) is the average
+over the other \(k-1\) indices of \(f\) times the other
+indicators. Estimate all \(s(j)\) using the same \(T\) independent
+uniform tuples of these other indices. The mean absolute error
+averaged over \(j\) is at most \(T^{-1/2}\) in expectation, by
+the variance bound. Thus one such list of tuples attains this
+bound. Replacing \(b_i(j)\) by the indicator of a negative
+estimated score increases the objective by at most \(T^{-1/2}\),
+since a sign error costs at most the absolute estimation error.
+
+After all replacements the increase is at most
+\(\ell/\sqrt T\). Each indicator is now a function of \(X_j\),
+specified by at most \(T(k-1)\) sampled positions and \(T\)
+bits recording the other indicator products at those tuples.
+In particular the number of possible descriptions is polynomial
+in \(M\) for fixed \(T,k\). Fix each candidate description in
+advance, including the bits. Condition only on the vertices in
+its listed positions, without conditioning on its selection by
+the replacement procedure. All other sampled vertices remain
+independent, and the functions are fixed.
+Terms involving specified positions or coincident indices have
+total normalized absolute contribution \(O_{k,T}(1/M)\).
+The expected contribution of the other terms is at least
+\(-o_n(1)\) by \eqref{eq:box}. Changing one remaining sampled
+vertex alters the normalized sum by at most \(2k/M\).
+For any fixed positive tolerance, bounded differences therefore
+give an exponentially small lower tail in \(M\), uniformly over
+the conditioning. A union bound covers all descriptions.
+Taking \(T\) large, then \(M\) large and then \(n\) large
+proves the assertion by a diagonal choice. We can require
+\(M^2/n=o(1)\), so the sampled vertices are distinct with
+probability tending to one.
+\end{proof}
+
+\subsection{The simultaneous upper bound}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Use the codegree rules of Section~\ref{sec:links}. Suppose
+a sequence of hosts satisfies \eqref{eq:box} with \(d_0>\alpha\).
+Use Lemma~\ref{lem:tilt} and the strengthened pure-root assertion
+to fix an anchor of size \(m\) on which every valid labeling
+admits high pure roots \(T_i\) of every label. As before, \(m\)
+is fixed independently of \(d_0-\alpha\).
+
+For each anchor labeling perform the pinning step of
+Lemma~\ref{lem:pin}. It uses only the degrees of the chosen pure
+roots, at least \(d_1(n-\ell)>\alpha n\) for large \(n\).
+An empty label list already gives a witness. Otherwise keep
+the pinned labels and the intersection bound \eqref{eq:sep}.
+For each high tuple outside the anchor, its pinned neighbors
+allow at most one monochromatic label, since its degree exceeds
+\(\alpha n\). This applies even if some vertices of the tuple
+are pinned. Put it in the corresponding auxiliary relation,
+with \(q+1\) possibilities including the case of no allowed
+monochromatic label. These relations cover the high tuples
+and satisfy \eqref{eq:high} after deleting the anchor.
+
+On the vertices outside the anchor also put a relation for each
+of the original labeled prohibitions. Its tuples are the ordered
+copies of the required edges, with the prescribed label tuple
+forbidden. Add unary restrictions enforcing all pinned labels.
+Every valid extension of the anchor on a set containing the
+relevant certificates must satisfy these rules. In detail,
+for a set of at most \(C_0\) vertices from
+Lemma~\ref{lem:boxcsp}, each auxiliary tuple needs at most
+\(q\) pinned neighbors to exclude all disallowed monochromatic
+labels. The pins themselves are forced by the anchor. Thus
+a failure of legal colorability on that set rules out the
+anchor labeling on at most \(C_0+q C_0^\ell\) additional vertices.
+
+Take as forbidden family all graphs admitting no labeling
+for the original rules, up to order
+\[
+                      m+q^m(1+C_0+q C_0^\ell).
+\]
+If a host is free of this family, at least one anchor labeling
+has no empty list and all its sets of size at most \(C_0\)
+outside the anchor are legally colorable. Otherwise take the
+union of one witness for each labeling. Choose such a labeling
+in every host of the sequence.
+
+By Lemma~\ref{lem:boxcsp} and Lemma~\ref{lem:boxsample}
+there are induced subgraphs of orders tending to infinity with
+valid labelings for the original rules and satisfying
+\eqref{eq:box} with \(d_0\). Indeed deleting the fixed anchor
+preserves the box inequality, and one can take sample sizes
+tending to infinity sufficiently slowly for both conclusions.
+Pass to limiting class proportions \(x\). For every label of
+positive limiting mass the pure window has mass at least
+\(d_0\): apply \eqref{eq:box} with all \(\ell\) sets equal to
+that class. The record argument gives full support. Now each
+designated root type is a product of classes of positive
+limiting mass, up to the negligible diagonal. The same inequality
+on that product gives an average normalized degree at least
+\(d_0-o(1)\). Indeed for class multiplicities \(r_i\) of the
+type, each unordered root occurs \(\prod_i r_i!\) times, and the
+fraction of ordered tuples of the prescribed pattern tends to
+\(\prod_i x_i^{r_i}>0\). These are precisely the average bounds
+used in the proof of Proposition~\ref{prop:cod}.
+They give the identical contradiction with \(\delta=d_0\).
+
+The lower constructions for the minimum degree obey all
+independent vertex-set tests at density \(\alpha-o(1)\) by
+averaging. For \(\alpha=0\) a single forbidden edge suffices.
+This proves the theorem.
+\end{proof}
+
+\section{Questions on finite and single families}
+
+Theorem~\ref{thm:main} leaves open which further numbers can
+be obtained by finite families. Both optimization problems
+used here have descriptions by polynomial equalities and
+inequalities over the rationals. Their optimal values are
+therefore algebraic by real quantifier elimination, so a
+transcendental target would require a different step.
+
+For a single forbidden graph, the bounded witnesses in our
+construction can depend on a tentative labeling of an anchor.
+Their union excludes that particular list of labelings in the
+host. A single graph for the same density would have to give
+an obstruction common to all hosts above the threshold.
+In particular the Ramsey argument of
+Lemma~\ref{lem:ramsey} bounds the order of a witness without
+specifying its isomorphism type.
+
+\section*{Acknowledgment}
+
+I set the research objective of finding a stated open problem
+with a substantial gap between the best available result and a
+complete answer. I asked for a comparison with the strongest
+earlier theorems on the same question and for extensions beyond
+the original range where possible. Astra, an AI assistant from
+OpenAI, identified the question of Tang and Zhou, developed the
+constructions and proofs, checked the arguments in separate
+AI reviews, and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{6bp}
+
+\bibitem{ADLY}
+J. Ai, L. Ding, H. Liu, and H. Yang,
+Tree suspensions and transfer functions for single degree Turán
+spectra, preprint, 2026, \arxiv{2607.06518}.
+
+\bibitem{GPRS}
+J. Gao, O. Pikhurko, M. Rong, and S. Sun,
+Rational codegree Turán density of hypergraphs,
+preprint, 2026, \arxiv{2601.00758}.
+
+\bibitem{GPRS3}
+J. Gao, O. Pikhurko, M. Rong, and S. Sun,
+The spectrum of codegree Turán densities of \(3\)-graphs,
+preprint, 2026, \arxiv{2611.30861}.
+
+\bibitem{LL}
+H. Li and X. Liu,
+On possible Turán densities under general uniformity conditions,
+preprint, 2026, \arxiv{2610.07049v3}.
+
+\bibitem{LZ}
+H. Lin and W. Zhou,
+The \(\ell\)-degree Turán densities of hypergraphs:
+infinite families and their finite subfamilies,
+preprint, 2026, \arxiv{2610.17558}.
+
+\bibitem{LM}
+A. Lo and K. Markström,
+\(\ell\)-degree Turán density,
+\emph{SIAM J. Discrete Math.} \textbf{28} (2014), 1214--1225,
+\href{https://doi.org/10.1137/120895974}{doi:10.1137/120895974}.
+
+\bibitem{Nie}
+Z. Nie, Rational codegree Turán densities of single hypergraphs,
+\href{https://ghoulrabbit.github.io/rational-single-codegree-turan/paper.pdf}{preprint},
+2026.
+
+\bibitem{RRS}
+C. Reiher, V. Rödl, and M. Schacht,
+On a generalisation of Mantel's theorem to uniformly dense
+hypergraphs, \emph{Int. Math. Res. Not. IMRN} \textbf{2018}
+(2018), 4899--4941,
+\href{https://doi.org/10.1093/imrn/rnx017}{doi:10.1093/imrn/rnx017}.
+
+\bibitem{TZ}
+Q. Tang and W. Zhou,
+Rational values and non-principality for \(\ell\)-degree Turán
+densities of hypergraphs, preprint, 2026, \arxiv{2609.18927}.
+
+\bibitem{XY}
+Y. Xiao and H. Yang,
+Prescribed number fields in single degree Turán spectra,
+preprint, 2026, \arxiv{2611.41011v2}.
+
+\bibitem{XYD}
+Y. Xiao and H. Yang,
+Denseness of single degree Turán spectra,
+preprint, 2026, \arxiv{2612.20082}.
+\end{thebibliography}
+\end{document}

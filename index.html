@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prescribed algebraic numbers as degree Turán densities · Zirun Nie</title>
+<meta name="description" content="We prove Tang and Zhou’s Conjecture 6.1 for every k &gt; ℓ ≥ 2. Every real algebraic number in [0,1) is the minimum ℓ-degree Turán density of a finite family of k-graphs, including the codegree case.">
+<meta name="citation_title" content="Prescribed algebraic numbers as degree Turán densities">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/algebraic-degree-turan-densities/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/algebraic-degree-turan-densities/"><style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style></head>
+<body><main><header><p class="series">Research preprint · Version 1.0</p>
+<h1>Prescribed algebraic numbers as degree Turán densities</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 29 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/algebraic-degree-turan-densities/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/algebraic-degree-turan-densities">Repository</a></nav>
+<p>We prove Tang and Zhou’s Conjecture 6.1 for every k &gt; ℓ ≥ 2. Every real algebraic number in [0,1) is the minimum ℓ-degree Turán density of a finite family of k-graphs, including the codegree case.</p><h2>The finite-family degree problem</h2><p>Can every rational number in [0,1) be realized as the minimum ℓ-degree Turán density of a finite family of k-graphs, even when 2ℓ ≤ k?</p>
+<p>Tang and Zhou proved rational realization for 2ℓ &gt; k. When 2ℓ ≤ k, two monochromatic ℓ-sets can occur in the same edge and demand conflicting cyclic tests. Requiring distinct marks on the completing vertices removes the conflict. The proof accounts exactly for the fraction of completions this excludes.</p><p>Theorem 1.1 prescribes the number itself. For example, for the same k and ℓ, two finite families realize (2−√2)/4 and (2+√2)/4. The numbers generate the same field. The theorem of Xiao and Yang prescribes a number field with a single forbidden graph. The family here may contain more than one graph.</p><p>With at least two completing vertices, bilinear equations for the powers of a root encode an arbitrary algebraic number. With just one completing vertex, clique bounds in graph links give a chain of geometric mean inequalities. A continued fraction estimate gives a bound on the order of the forbidden graphs independent of the degree excess.</p><p>The same family gives this value for the independent vertex-set density and every uniformity test system supported on exactly ℓ positions. Li and Liu proved simultaneous realization for real numbers when arbitrary families are allowed.</p>
+<section lang="zh"><h2>指定实代数数的最小度图兰密度</h2><p>有限禁图族的最小度图兰密度能否取遍实代数数？对所有 k &gt; ℓ ≥ 2 和区间 [0,1) 内的每个实代数数，定理 1.1 构造了一个有限的 k 一致超图族，使其最小 ℓ 度图兰密度恰为指定值。唐和周的猜想 6.1 针对有理数，原文证明了 2ℓ &gt; k 的情形。这里同时处理 2ℓ ≤ k 的重叠限制和只需补一个顶点的共度情形。同一族还使所有恰好涉及 ℓ 个位置的均匀性测试取得相同密度。单个禁图的要求更强。</p></section>
+<h2>Problem and related results</h2><ul><li><a href="https://arxiv.org/pdf/2609.18927#page=15">Tang and Zhou, Conjecture 6.1, p. 15</a></li><li><a href="https://arxiv.org/abs/2601.00758">Gao, Pikhurko, Rong and Sun, rational codegree densities</a></li><li><a href="https://arxiv.org/abs/2611.41011v2">Xiao and Yang, Theorems 1.1 and 4.3</a></li><li><a href="https://arxiv.org/abs/2610.07049v3">Li and Liu, Theorem 1.3</a></li><li><a href="https://arxiv.org/abs/2612.20082">Xiao and Yang, denseness of single degree spectra</a></li></ul>
+<h2>Verification</h2><p>The proofs are in the paper. Version 1.0 has no computational supplement or Lean formalization.</p>
+<h2>Citation</h2><p class="cite">Zirun Nie. Prescribed algebraic numbers as degree Turán densities. Preprint, version 1.0, 29 December 2026. https://github.com/GhoulRabbit/algebraic-degree-turan-densities/tree/v1.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<footer><a href="https://github.com/GhoulRabbit/algebraic-degree-turan-densities/blob/v1.0/README.md">Repository overview</a></footer></main></body></html>
